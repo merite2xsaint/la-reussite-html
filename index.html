@@ -40,6 +40,38 @@
     .hidden { display: none !important; }
     .readonly-locked { opacity: 0.55; pointer-events: none !important; }
 
+    #offline-work-blocker {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(5px);
+      cursor: not-allowed;
+    }
+    .offline-work-card {
+      width: min(100%, 560px);
+      padding: 34px 28px;
+      border: 3px solid #b91c1c;
+      border-radius: 16px;
+      background: #fff;
+      color: #7f1d1d;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0,0,0,.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .offline-work-icon { font-size: 48px; }
+    .offline-work-card h2 { font-size: clamp(21px, 4vw, 30px); font-weight: 900; }
+    .offline-work-card p { padding: 9px 18px; border-radius: 8px; background: #b91c1c; color: #fff; font-size: 20px; font-weight: 900; }
+    .offline-work-card span { color: #334155; font-size: 15px; line-height: 1.5; }
+    .offline-work-card .offline-work-wait { font-weight: 700; }
+
     #lock-screen {
       min-height: 100vh;
       display: flex;
@@ -743,6 +775,191 @@
       font-size: 18px;
       font-weight: 800;
       margin-bottom: 10px;
+    }
+
+  
+
+    /* === ADAPTATION TELEPHONE : petits écrans === */
+    @media (max-width: 640px) {
+      html, body {
+        width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
+      }
+      body { font-size: 14px; }
+      #app-shell {
+        height: auto !important;
+        min-height: 100dvh;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .top-banner {
+        position: relative;
+        padding: 10px 12px !important;
+      }
+      .workspace {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        height: auto;
+        overflow: visible !important;
+      }
+      .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        max-height: 76px;
+        flex: 0 0 auto;
+        display: block !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        box-shadow: 0 2px 7px rgba(15,23,42,.12);
+      }
+      .nav-list {
+        display: flex !important;
+        width: max-content;
+        min-width: 100%;
+        padding: 0;
+      }
+      .nav-item {
+        min-height: 54px;
+        padding: 8px 11px !important;
+        font-size: 10px !important;
+        gap: 6px !important;
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+      .nav-icon { font-size: 17px; width: auto; }
+      .main-content {
+        width: 100%;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 0;
+        padding: 12px 10px 22px !important;
+        overflow: visible !important;
+      }
+      .page-title {
+        font-size: clamp(17px, 5vw, 22px) !important;
+        line-height: 1.25;
+        margin: 4px 0 12px !important;
+        overflow-wrap: anywhere;
+      }
+      .action-bar {
+        justify-content: stretch;
+        gap: 7px;
+        padding: 9px !important;
+      }
+      .action-bar > *,
+      .info-footer-btns > *,
+      .modal-actions > * {
+        flex: 1 1 135px;
+      }
+      button, .pill-btn, .btn-blue, .btn-green, .btn-orange, .btn-red,
+      .btn-consult-classe, .sub-tab-btn {
+        min-height: 40px;
+        max-width: 100%;
+        white-space: normal;
+        touch-action: manipulation;
+      }
+      .pill-btn {
+        justify-content: center;
+        padding: 8px 11px !important;
+        font-size: 12px !important;
+      }
+      input, select, textarea {
+        max-width: 100%;
+        min-width: 0;
+        font-size: 16px !important;
+      }
+      input:not([type="checkbox"]):not([type="radio"]),
+      select, textarea {
+        width: 100%;
+        min-height: 42px;
+      }
+      textarea { min-height: 90px; }
+      label { max-width: 100%; overflow-wrap: anywhere; }
+      .form-group, .field-group, .form-row, .form-grid,
+      .dash-layout, .scolarite-grid, .split-two-col, .caisse-grid,
+      .info-grid, .fin-grid, .bulletin-summary-grid,
+      .stats-kpi-grid, .stats-grid-2 {
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .fin-card, .famille-panel, .card, .panel, .section-card {
+        min-width: 0;
+        padding: 12px !important;
+      }
+      .famille-top-controls, .famille-amounts, .sub-tabs {
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .famille-amounts input { width: 100% !important; }
+      .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        max-height: 58vh !important;
+        overflow: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      table {
+        min-width: 620px;
+        font-size: 11px !important;
+      }
+      th, td {
+        padding: 7px 6px !important;
+        white-space: nowrap;
+      }
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 8px !important;
+      }
+      .modal-box {
+        width: 100% !important;
+        max-width: none !important;
+        max-height: 88dvh !important;
+        padding: 14px !important;
+        border-radius: 14px 14px 8px 8px;
+        overflow-y: auto;
+      }
+      .modal-title { font-size: 16px !important; }
+      .bottom-legal-bar {
+        padding: 9px 10px !important;
+        gap: 8px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .legal-banner { min-width: 0 !important; width: 100%; }
+      .lock-body { padding: 16px 14px !important; }
+      .lock-title { font-size: 23px !important; }
+      .lock-logo-box { width: 118px; height: 118px; }
+      .auth-window { width: 100%; max-width: 100%; }
+      .stat-bar-row { grid-template-columns: 76px minmax(0,1fr) 58px; font-size: 10px; }
+      img, canvas, video { max-width: 100%; height: auto; }
+      pre, code { max-width: 100%; overflow-x: auto; }
+    }
+
+    @media (max-width: 380px) {
+      .main-content { padding-left: 8px !important; padding-right: 8px !important; }
+      .kpi-grid { grid-template-columns: 1fr !important; }
+      .nav-item { padding: 8px 9px !important; font-size: 9px !important; }
+      .page-title { font-size: 17px !important; }
+      .action-bar > *, .info-footer-btns > *, .modal-actions > * {
+        flex-basis: 100%;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 900px) {
+      .main-content { padding: 12px 14px 20px; }
+      .sidebar { width: 185px; min-width: 185px; }
+      .page-title { font-size: 21px; }
+      .table-wrap { overflow-x: auto; }
     }
 
   </style>
@@ -1732,6 +1949,8 @@
       inscriptions: [],
       paiements: [],
       lastPaiement: null,
+      lastIndividualPaymentReceipts: {},
+      lastFamilyPaymentReceipts: {},
       entrees: [],
       sorties: [],
       archives: [],
@@ -1748,6 +1967,8 @@
     let state = loadState();
     let lastSerialized = JSON.stringify(state);
     let currentFamilleAllocations = [];
+    let lastIndividualPaymentReceipt = null;
+    let lastFamilyPaymentReceipt = null;
 
     const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
@@ -1789,6 +2010,8 @@
             ...structuredClone(defaultState),
             ...parsed,
             bulletins: parsed.bulletins || {}, pointages: parsed.pointages || [], salairesPaiements: parsed.salairesPaiements || [], acomptes: parsed.acomptes || [],
+            lastIndividualPaymentReceipts: parsed.lastIndividualPaymentReceipts || {},
+            lastFamilyPaymentReceipts: parsed.lastFamilyPaymentReceipts || {},
             schoolInfo: { ...structuredClone(defaultState.schoolInfo), ...(parsed.schoolInfo || {}) }
           };
           state = loaded;
@@ -2208,6 +2431,28 @@
       const btnSync = document.getElementById("btn-sync-now");
       const badge = document.getElementById("connection-badge");
       if (!bar || !text || !pill) return;
+
+      // Verrouillage total de l'application pendant une coupure Internet.
+      let offlineBlocker = document.getElementById("offline-work-blocker");
+      if (!isOnlineStatus) {
+        if (!offlineBlocker) {
+          offlineBlocker = document.createElement("div");
+          offlineBlocker.id = "offline-work-blocker";
+          offlineBlocker.setAttribute("role", "alertdialog");
+          offlineBlocker.setAttribute("aria-modal", "true");
+          offlineBlocker.innerHTML = `
+            <div class="offline-work-card">
+              <div class="offline-work-icon">⚠️</div>
+              <h2>CONNEXION INTERNET INTERROMPUE</h2>
+              <p>TRAVAIL BLOQUÉ</p>
+              <span>Vous ne pouvez plus utiliser DIGI-SCHOOL pour le moment.</span>
+              <span class="offline-work-wait">L'application se débloquera automatiquement dès le retour de la connexion Internet.</span>
+            </div>`;
+          document.body.appendChild(offlineBlocker);
+        }
+      } else if (offlineBlocker) {
+        offlineBlocker.remove();
+      }
 
       bar.classList.remove("hidden", "offline", "pending", "realtime");
       pill.classList.remove("offline", "pending");
@@ -4325,10 +4570,28 @@
         lastRec = rec;
       });
       state.lastPaiement = lastRec;
+      lastIndividualPaymentReceipt = {
+        receiptNo: "REC-" + Date.now(),
+        date: dateStr,
+        student: `${lastRec.nom || ""} ${lastRec.prenom || ""}`.trim(),
+        matricule: lastRec.matricule,
+        classe: lastRec.classe,
+        famille: state.eleves.find((el) => el.matricule === matricule)?.famille || "-",
+        responsable: state.eleves.find((el) => el.matricule === matricule)?.tuteur || "-",
+        telephone: state.eleves.find((el) => el.matricule === matricule)?.numTuteur || "-",
+        monthlyFee,
+        allocations: allocations.map((a) => ({ month: a.mois, amount: Number(a.amount || 0), paidBefore: Number(a.alreadyPaid || 0), balance: Number(a.monthRemaining || 0) })),
+        total: allocations.reduce((sum, a) => sum + Number(a.amount || 0), 0),
+        operator: state.activeUser?.name || state.activeUser?.nom || "Caissier"
+      };
+      state.lastIndividualPaymentReceipts = state.lastIndividualPaymentReceipts || {};
+      state.lastIndividualPaymentReceipts[matricule] = structuredClone(lastIndividualPaymentReceipt);
       document.getElementById("pay-apayer").value = 0;
       document.getElementById("pay-mois").value = findFirstUnpaidMonth(matricule, monthlyFee);
       updatePaymentAllocationPreview();
       saveState();
+      // Impression automatique du reçu de l'élève encaissé.
+      printThermal80mmPayment();
     }
 
     function confirmDeleteSinglePayment(paymentId, event) {
@@ -4521,8 +4784,35 @@
         state.lastPaiement = rec;
       });
 
+      const familyMembers = toSave.map((m) => ({
+        matricule: m.matricule,
+        student: `${m.nom || ""} ${m.prenom || ""}`.trim(),
+        classe: m.idNiveau || "-",
+        month: moisLong,
+        monthlyFee: Number(m.mensualite || 0),
+        paidBefore: Number(m.dejaPaye || 0),
+        paidNow: Number(m.aPayer || 0),
+        balance: Math.max(0, Number(m.mensualite || 0) - Number(m.dejaPaye || 0) - Number(m.aPayer || 0))
+      }));
+      lastFamilyPaymentReceipt = {
+        receiptNo: "RECF-" + Date.now(),
+        date: today,
+        family: document.getElementById("fam-select").value || "Famille",
+        responsible: toSave[0]?.tuteur || "-",
+        telephone: toSave[0]?.numTuteur || "-",
+        members: familyMembers,
+        totalDue: familyMembers.reduce((sum, m) => sum + m.monthlyFee, 0),
+        totalPaidBefore: familyMembers.reduce((sum, m) => sum + m.paidBefore, 0),
+        total: familyMembers.reduce((sum, m) => sum + m.paidNow, 0),
+        totalBalance: familyMembers.reduce((sum, m) => sum + m.balance, 0),
+        operator: state.activeUser?.name || state.activeUser?.nom || "Caissier"
+      };
+      state.lastFamilyPaymentReceipts = state.lastFamilyPaymentReceipts || {};
+      state.lastFamilyPaymentReceipts[lastFamilyPaymentReceipt.family] = structuredClone(lastFamilyPaymentReceipt);
       document.getElementById("fam-apayer").value = 0;
       saveState();
+      // Impression automatique du reçu récapitulatif de la famille encaissée.
+      printThermal80mmFamille();
     }
 
     function submitEntreeCaisse(e) {
@@ -5049,16 +5339,107 @@
       printReport({ title: "État famille", headers: ["Matricule", "Nom", "À payer"], rows: sorted.map((m) => [m.matricule, m.nom, m.aPayer]) });
     }
     function printThermal80mmPayment() {
-      const p = state.lastPaiement;
-      if (p) openThermal80mmWindow({ docTitle: "Reçu de Paie", lines: [["Matricule", p.matricule], ["Nom", p.nom], ["Mois", p.mois]], amountLabel: "Somme :", amountValue: `${p.aPayez} FCFA`, dateStr: p.datePaiement });
+      const selectedStudent = state.eleves.find(e => e.id === state.selectedEleveId);
+      const matricule = selectedStudent?.matricule
+        || document.getElementById("pay-matricule")?.value?.trim()
+        || "";
+      if (!matricule) {
+        openSimpleModal("Élève non sélectionné", "Sélectionnez d'abord l'élève dans le tableau de scolarité, puis réimprimez son reçu.");
+        return;
+      }
+
+      let p = state.lastIndividualPaymentReceipts?.[matricule] || null;
+
+      // Si le reçu détaillé n'existait pas encore, le reconstruire depuis les paiements enregistrés de CET élève.
+      if (!p) {
+        const student = selectedStudent || state.eleves.find(e => e.matricule === matricule);
+        const payments = state.paiements
+          .filter(x => String(x.matricule) === String(matricule))
+          .sort((a, b) => {
+            const ta = Number(String(a.id || "").match(/^PAY-(\d+)-/)?.[1] || 0);
+            const tb = Number(String(b.id || "").match(/^PAY-(\d+)-/)?.[1] || 0);
+            return tb - ta || String(b.datePaiement || "").localeCompare(String(a.datePaiement || ""));
+          });
+        if (payments.length) {
+          const latest = payments[0];
+          const stamp = String(latest.id || "").match(/^PAY-(\d+)-/)?.[1];
+          const latestGroup = stamp
+            ? payments.filter(x => String(x.id || "").startsWith("PAY-" + stamp + "-"))
+            : [latest];
+          const total = latestGroup.reduce((sum, x) => sum + Number(x.aPayez || 0), 0);
+          const fee = Number(latest.devaitPayez || latest.devaitPayez || getStudentMonthlyFee(student) || 0);
+          p = {
+            receiptNo: "REC-" + (stamp || String(latest.id || "").replace(/\W/g, "")),
+            date: latest.datePaiement || "",
+            student: `${latest.nom || student?.nom || ""} ${latest.prenom || student?.prenom || ""}`.trim(),
+            matricule,
+            classe: latest.classe || student?.idNiveau || "-",
+            famille: student?.famille || "-",
+            responsable: student?.tuteur || "-",
+            telephone: student?.numTuteur || "-",
+            monthlyFee: fee,
+            allocations: latestGroup.map(x => ({
+              month: x.mois || x.moisCode || "Mois",
+              amount: Number(x.aPayez || 0),
+              paidBefore: Math.max(0, fee - Number(x.reste || 0) - Number(x.aPayez || 0)),
+              balance: Number(x.reste || 0)
+            })),
+            total,
+            operator: "Caissier"
+          };
+        }
+      }
+
+      if (!p) {
+        openSimpleModal("Reçu indisponible", "Aucun paiement enregistré pour l'élève sélectionné.");
+        return;
+      }
+      printDetailedThermalReceipt({ type: "REÇU DE PAIEMENT SCOLARITÉ", receiptNo: p.receiptNo, date: p.date,
+        identity: [["Élève", p.student], ["Matricule", p.matricule], ["Classe", p.classe], ["Famille", p.famille], ["Responsable", p.responsable], ["Téléphone", p.telephone], ["Mensualité", `${Number(p.monthlyFee || 0).toLocaleString("fr-FR")} FCFA`]],
+        details: (p.allocations || []).map(a => [a.month, `${Number(a.amount || 0).toLocaleString("fr-FR")} FCFA`, `Déjà payé : ${Number(a.paidBefore || 0).toLocaleString("fr-FR")} FCFA`, `Reste : ${Number(a.balance || 0).toLocaleString("fr-FR")} FCFA`]),
+        total: p.total, operator: p.operator });
     }
-    function printThermal80mmInscription() {
-      const i = state.inscriptions[state.inscriptions.length - 1];
-      if (i) openThermal80mmWindow({ docTitle: "Reçu Inscription", lines: [["N°", i.numero], ["Élève", i.eleve]], amountLabel: "Frais :", amountValue: `${i.fraisInscription} FCFA`, dateStr: i.date });
-    }
+
     function printThermal80mmFamille() {
-      const total = currentFamilleAllocations.reduce((s, m) => s + m.aPayer, 0);
-      openThermal80mmWindow({ docTitle: "Reçu Famille", lines: [["Famille", document.getElementById("fam-select").value]], amountLabel: "Somme :", amountValue: `${total} FCFA`, dateStr: new Date().toISOString().slice(0, 10) });
+      const familyKey = document.getElementById("fam-select")?.value || "";
+      const p = familyKey
+        ? (state.lastFamilyPaymentReceipts?.[familyKey] || null)
+        : (lastFamilyPaymentReceipt || null);
+      if (!p) {
+        openSimpleModal("Reçu indisponible", "Aucun reçu familial enregistré pour cette famille. Sélectionnez une famille ayant déjà effectué un paiement.");
+        return;
+      }
+      printDetailedThermalReceipt({ type: "REÇU DE PAIEMENT FAMILLE", receiptNo: p.receiptNo, date: p.date,
+        identity: [["Famille", p.family], ["Responsable", p.responsible], ["Téléphone", p.telephone], ["Enfants concernés", String(p.members.length)], ["Total dû", `${p.totalDue.toLocaleString("fr-FR")} FCFA`], ["Déjà réglé avant", `${p.totalPaidBefore.toLocaleString("fr-FR")} FCFA`], ["Reste après versement", `${p.totalBalance.toLocaleString("fr-FR")} FCFA`]],
+        details: p.members.map(m => [`${m.student} (${m.matricule})`, `${m.paidNow.toLocaleString("fr-FR")} FCFA`, `Classe : ${m.classe} • ${m.month}`, `Mensualité : ${m.monthlyFee.toLocaleString("fr-FR")} FCFA • Reste : ${m.balance.toLocaleString("fr-FR")} FCFA`]),
+        total: p.total, operator: p.operator, note: "Paiement familial réparti entre les élèves détaillés ci-dessus." });
+    }
+
+    function printDetailedThermalReceipt({ type, receiptNo, date, identity = [], details = [], total = 0, operator = "-", note = "" }) {
+      const school = state.schoolInfo || {};
+      const esc = (v) => escapeHtml(v == null || v === "" ? "-" : String(v));
+      const identityHtml = identity.map(([k, v]) => `<div class="rrow"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("");
+      const detailHtml = details.map((d) => `<div class="detail"><strong>${esc(d[0])}</strong><div class="detail-main">${esc(d[1])}</div><small>${esc(d[2])}</small><small>${esc(d[3])}</small></div>`).join("");
+      const dateLabel = date ? new Date(`${date}T00:00:00`).toLocaleDateString("fr-FR") : new Date().toLocaleDateString("fr-FR");
+      const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>${esc(type)}</title><style>
+        *{box-sizing:border-box}body{width:80mm;max-width:80mm;margin:0 auto;padding:4mm 3mm;color:#111827;font:10px Arial,sans-serif}
+        .center{text-align:center}.school{font-size:14px;font-weight:900;text-transform:uppercase}.refs{font-size:9px;line-height:1.4;margin-top:3px}
+        .rule{border-top:1px dashed #333;margin:7px 0}.title{border:1.5px solid #111;text-align:center;padding:6px 3px;font-size:12px;font-weight:900;margin:8px 0}
+        .meta{font-size:9px;text-align:center;line-height:1.5}.section{font-weight:900;font-size:10px;margin:7px 0 3px;text-transform:uppercase}
+        .rrow{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dotted #bbb}.rrow span{color:#374151}.rrow strong{text-align:right;max-width:58%;overflow-wrap:anywhere}
+        .detail{padding:5px 0;border-bottom:1px dashed #999}.detail-main{font-size:11px;font-weight:900;margin:2px 0}.detail small{display:block;font-size:9px;line-height:1.4}
+        .total{margin:9px 0;padding:8px 5px;border:2px solid #111;text-align:center}.total span{display:block;font-weight:700}.total strong{display:block;font-size:17px;margin-top:3px}
+        .foot{font-size:9px;text-align:center;line-height:1.5;margin-top:9px}.sign{margin-top:15px;border-top:1px solid #333;padding-top:5px;text-align:center;font-size:9px}
+        @page{size:80mm auto;margin:0} @media print{body{width:80mm}}
+      </style></head><body><header class="center"><div class="school">${esc(school.nom || "ÉTABLISSEMENT")}</div><div class="refs">${esc([school.agrement,school.adresse,school.telephone].filter(Boolean).join(" • "))}</div></header>
+      <div class="title">${esc(type)}</div><div class="meta">N° ${esc(receiptNo)}<br>Date : ${esc(dateLabel)} • Heure : ${esc(new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}))}</div>
+      <div class="rule"></div><div class="section">Informations du payeur / bénéficiaire</div>${identityHtml}
+      <div class="section">Détail du règlement</div>${detailHtml}<div class="total"><span>TOTAL REÇU</span><strong>${Number(total||0).toLocaleString("fr-FR")} FCFA</strong></div>
+      <div class="rrow"><span>Mode de paiement</span><strong>Non renseigné</strong></div><div class="rrow"><span>Encaissé par</span><strong>${esc(operator)}</strong></div>
+      <div class="foot">${esc(note)}<br>Merci de votre confiance.</div><div class="sign">Signature et cachet de la caisse</div><script>window.onload=()=>window.print();<\/script></body></html>`;
+      const win = window.open("", "_blank", "width=380,height=700");
+      if (win) { win.document.open(); win.document.write(html); win.document.close(); }
+      else openSimpleModal("Impression bloquée", "Autorisez les fenêtres pop-up de DIGI-SCHOOL pour imprimer le reçu.");
     }
 
     function saveState() {
