@@ -40,38 +40,6 @@
     .hidden { display: none !important; }
     .readonly-locked { opacity: 0.55; pointer-events: none !important; }
 
-    #offline-work-blocker {
-      position: fixed;
-      inset: 0;
-      z-index: 2147483647;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(5px);
-      cursor: not-allowed;
-    }
-    .offline-work-card {
-      width: min(100%, 560px);
-      padding: 34px 28px;
-      border: 3px solid #b91c1c;
-      border-radius: 16px;
-      background: #fff;
-      color: #7f1d1d;
-      text-align: center;
-      box-shadow: 0 24px 70px rgba(0,0,0,.4);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-    .offline-work-icon { font-size: 48px; }
-    .offline-work-card h2 { font-size: clamp(21px, 4vw, 30px); font-weight: 900; }
-    .offline-work-card p { padding: 9px 18px; border-radius: 8px; background: #b91c1c; color: #fff; font-size: 20px; font-weight: 900; }
-    .offline-work-card span { color: #334155; font-size: 15px; line-height: 1.5; }
-    .offline-work-card .offline-work-wait { font-weight: 700; }
-
     #lock-screen {
       min-height: 100vh;
       display: flex;
@@ -552,414 +520,475 @@
       .nav-list { display: flex; }
       .nav-item { border-bottom: none; border-right: 1px solid rgba(255, 255, 255, 0.25); white-space: nowrap; }
     }
-  
-    /* === MISE EN PAGE FIXE (100vh) & EN-TETES FIGES === */
-    #app-shell {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      max-height: 100vh;
-      overflow: hidden;
-    }
-    .top-banner {
-      flex-shrink: 0;
-      z-index: 20;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
-    }
-    .workspace {
-      display: flex;
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .sidebar {
-      width: 215px;
-      min-width: 215px;
-      flex-shrink: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
-      height: 100%;
-    }
-    @media (max-width: 640px) {
-      .sidebar {
-        width: 100%;
-        min-width: 0;
-        height: auto;
-        flex-direction: row;
-        overflow-x: auto;
-        overflow-y: hidden;
-      }
-    }
-    .main-content {
-      flex: 1;
-      min-width: 0;
-      min-height: 0;
-      overflow-y: auto;
-      overflow-x: auto;
-      height: 100%;
-    }
-    .bottom-legal-bar {
-      flex-shrink: 0;
-      z-index: 20;
-    }
-    .table-wrap {
-      max-height: calc(100vh - 280px);
-      overflow-y: auto;
-      overflow-x: auto;
-    }
-    thead th {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      background: #f1f5f9 !important;
-      box-shadow: inset 0 -1px 0 var(--border);
+
+    /* Sous-module Paiements par mois & Grandes cases Caisse */
+    .submodule-box {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
 
-    /* === BANDEAU HORS-LIGNE / SYNCHRONISATION TEMPS REEL === */
-    .sync-alert-bar {
+    .submodule-header {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 16px;
-      font-size: 12px;
-      font-weight: 700;
-      border-bottom: 1px solid #cbd5e1;
       flex-wrap: wrap;
-      flex-shrink: 0;
-      z-index: 19;
-    }
-    .sync-alert-bar.offline {
-      background: #fee2e2;
-      color: #991b1b;
-      border-bottom-color: #fca5a5;
-    }
-    .sync-alert-bar.pending {
-      background: #fef3c7;
-      color: #92400e;
-      border-bottom-color: #fcd34d;
-    }
-    .sync-alert-bar.realtime {
-      background: #dcfce7;
-      color: #166534;
-      border-bottom-color: #86efac;
-    }
-    .live-pill.offline {
-      background: #fee2e2 !important;
-      color: #b91c1c !important;
-      border-color: #fca5a5 !important;
-    }
-    .live-pill.pending {
-      background: #fef3c7 !important;
-      color: #92400e !important;
-      border-color: #fcd34d !important;
-    }
-    .backup-badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: #1d4ed8;
-      border: 1px solid #93c5fd;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 10px;
-      font-weight: 800;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    /* === MODULE STATISTIQUES === */
-    .stats-kpi-grid {
+    .submodule-title {
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .pm-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pm-stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .pm-stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .pm-stat-value {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
+    .pm-stat-value.green { color: var(--green); }
+    .pm-stat-value.red { color: var(--red); }
+
+    .big-caisse-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .stats-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .stat-bar-row {
-      display: grid;
-      grid-template-columns: 110px 1fr 75px;
-      gap: 8px;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 7px;
-    }
-    .stat-bar-track {
-      height: 16px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .stat-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #2563eb, #1d4ed8);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-    .stat-bar-fill.green {
-      background: linear-gradient(90deg, #16a34a, #15803d);
-    }
-    @media (max-width: 900px) {
-      .stats-kpi-grid, .stats-grid-2 { grid-template-columns: 1fr; }
+      gap: 16px;
+      margin-top: 18px;
     }
 
-  
-    /* === POINTAGE & SALAIRES ENSEIGNANTS === */
-    .sub-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      border-bottom: 2px solid #cbd5e1;
-      padding-bottom: 8px;
-      flex-wrap: wrap;
+    .big-caisse-card {
+      border-radius: 8px;
+      padding: 20px 16px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
     }
-    .sub-tab-btn {
-      background: #e2e8f0;
-      color: #0f172a;
-      border: 1px solid #94a3b8;
-      border-radius: 4px;
+
+    .big-caisse-card.entrees {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      border: 2px solid #86efac;
+    }
+
+    .big-caisse-card.sorties {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      border: 2px solid #fca5a5;
+    }
+
+    .big-caisse-card.solde {
+      background: linear-gradient(135deg, #0284c7 0%, #000099 100%);
+      border: 2px solid #93c5fd;
+    }
+
+    .big-caisse-label {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+
+    .big-caisse-value {
+      font-size: 30px;
+      font-weight: 900;
+      margin: 8px 0 4px;
+      line-height: 1.1;
+    }
+
+    .big-caisse-sub {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 900px) {
+      .pm-summary-strip, .big-caisse-grid { grid-template-columns: 1fr; }
+    }
+
+
+    /* === AJOUTS UX ZERO FRICTION (DIGI-SCHOOL) === */
+    .zf-banner {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-left: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .zf-banner-title { font-weight: 900; color: var(--navy); font-size: 13px; }
+    .zf-banner-guide { color: #1e293b; font-weight: 600; }
+    .zf-legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 10px;
+    }
+    .zf-pill-vert { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; border: 1px solid #86efac; }
+    .zf-pill-orange { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 999px; border: 1px solid #fcd34d; }
+    .zf-pill-rouge { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 999px; border: 1px solid #fca5a5; }
+    .zf-pill-gris { background: #f1f5f9; color: #475569; padding: 2px 7px; border-radius: 999px; border: 1px solid #cbd5e1; }
+    .field-help {
+      grid-column: 1 / -1;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: -5px;
+      margin-bottom: 4px;
+      padding-left: 2px;
+    }
+    .zf-journal-card {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .zf-journal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .zf-journal-list {
+      list-style: none;
+      font-size: 11.5px;
+      line-height: 1.5;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+    .zf-journal-list li {
+      padding: 3px 6px;
+      border-bottom: 1px dashed #e2e8f0;
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+    }
+    .zf-confirm-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--navy);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    .zf-guide-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .zf-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 900px) { .zf-guide-grid { grid-template-columns: 1fr; } }
+    .zf-guide-col {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 8px 10px;
+    }
+    .zf-guide-col h4 { color: var(--navy); font-size: 12.5px; margin-bottom: 4px; }
+
+  
+    /* === HUB STATISTIQUES COMPTABLES & ADMINISTRATIVES === */
+    .stats-toolbar {
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stats-period-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .stats-tab-btn {
+      background: #eff6ff;
+      color: var(--navy);
+      border: 1.5px solid #93c5fd;
+      border-radius: 999px;
       padding: 6px 14px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
-    .sub-tab-btn.active {
+    .stats-tab-btn.active {
       background: var(--navy);
       color: #ffffff;
       border-color: var(--navy);
     }
-    .sal-badge-paid {
-      display: inline-block;
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #86efac;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 10px;
-      font-weight: 800;
+    .stats-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    .sal-badge-pending {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-
-    .sal-badge-deducted {
-      display: inline-block;
-      background: #dbeafe;
-      color: #1d4ed8;
-      border: 1px solid #93c5fd;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 10px;
-      font-weight: 800;
-    }
-    .acompte-box {
+    .stats-kpi-card {
       background: #ffffff;
-      border: 2px solid #d97706;
-      border-radius: 4px;
-      padding: 12px 14px;
-    }
-    .acompte-title {
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 12px;
       text-align: center;
-      color: #b45309;
-      font-size: 18px;
-      font-weight: 800;
+    }
+    .stats-kpi-card.green { border-top-color: var(--green); }
+    .stats-kpi-card.red { border-top-color: var(--red); }
+    .stats-kpi-card.blue { border-top-color: #0284c7; }
+    .stats-kpi-card.orange { border-top-color: var(--orange); }
+    .stats-kpi-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .stats-kpi-val { font-size: 22px; font-weight: 900; color: var(--navy); margin: 4px 0; }
+    .stats-kpi-card.green .stats-kpi-val { color: var(--green); }
+    .stats-kpi-card.red .stats-kpi-val { color: var(--red); }
+    .stats-kpi-card.blue .stats-kpi-val { color: #0284c7; }
+    .stats-kpi-card.orange .stats-kpi-val { color: var(--orange); }
+    .stats-kpi-sub { font-size: 11px; font-weight: 600; color: #475569; }
+    .stats-grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .stats-panel {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .stats-panel-title {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 900;
       margin-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .stats-bar-row {
+      display: grid;
+      grid-template-columns: 115px 1fr 120px;
+      gap: 8px;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .stats-bar-track {
+      height: 18px;
+      background: #f1f5f9;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid #cbd5e1;
+    }
+    .stats-bar-paye { background: var(--green); height: 100%; }
+    .stats-bar-impaye { background: var(--red); height: 100%; }
+    @media (max-width: 960px) {
+      .stats-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid-2 { grid-template-columns: 1fr; }
     }
 
   
+    /* === ADAPTATION PETITS ÉCRANS (MOBILE / TABLETTE / TREBEDIT) === */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
 
-    /* === ADAPTATION TELEPHONE : petits écrans === */
-    @media (max-width: 640px) {
-      html, body {
-        width: 100%;
-        min-width: 0;
-        overflow-x: hidden;
-        -webkit-text-size-adjust: 100%;
-      }
-      body { font-size: 14px; }
-      #app-shell {
-        height: auto !important;
-        min-height: 100dvh;
-        max-height: none !important;
-        overflow: visible !important;
-      }
+    @media (max-width: 900px) {
       .top-banner {
-        position: relative;
-        padding: 10px 12px !important;
+        padding: 8px 10px;
+        gap: 8px;
       }
+      .top-banner > div:last-child {
+        width: 100%;
+        gap: 6px !important;
+        overflow-x: auto;
+        flex-wrap: nowrap !important;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .top-banner .mode-pill,
+      .top-banner .live-pill,
+      .top-banner .pill-btn,
+      .top-banner .btn-blue {
+        flex-shrink: 0;
+        font-size: 11px;
+        padding: 5px 8px;
+      }
+      .brand-logo {
+        width: 42px;
+        height: 42px;
+        font-size: 9px;
+      }
+      .brand-logo strong { font-size: 13px; }
+      .brand-title { font-size: 16px; }
+      .page-title { font-size: 18px; margin-bottom: 8px; }
+      .main-content { padding: 10px 10px 18px; }
+      .action-bar {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 6px;
+        padding: 6px 8px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .pill-btn {
+        flex-shrink: 0;
+        font-size: 11.5px;
+        padding: 5px 11px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .bulletin-input-num {
+        width: 68px;
+      }
+      .famille-amounts input {
+        width: 100%;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .lock-body { padding: 14px 12px 16px; }
+      .lock-title { font-size: 22px; }
+      .lock-logo-box { width: 112px; height: 112px; }
+      .auth-body { padding: 14px 12px 18px; }
+      .auth-heading { font-size: 18px; }
+      .auth-actions { min-width: 100%; }
       .workspace {
-        display: flex;
         flex-direction: column;
-        min-height: 0;
-        height: auto;
-        overflow: visible !important;
+        min-height: auto;
       }
       .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 2px solid #5aa3ef;
         position: sticky;
         top: 0;
         z-index: 30;
-        width: 100% !important;
-        min-width: 0 !important;
-        height: auto !important;
-        max-height: 76px;
-        flex: 0 0 auto;
-        display: block !important;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        white-space: nowrap;
         -webkit-overflow-scrolling: touch;
-        box-shadow: 0 2px 7px rgba(15,23,42,.12);
       }
       .nav-list {
-        display: flex !important;
-        width: max-content;
-        min-width: 100%;
-        padding: 0;
+        display: flex;
+        flex-direction: row;
       }
       .nav-item {
-        min-height: 54px;
-        padding: 8px 11px !important;
-        font-size: 10px !important;
-        gap: 6px !important;
-        flex: 0 0 auto;
+        border-bottom: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.25);
         white-space: nowrap;
+        padding: 9px 10px;
+        font-size: 11px;
+        gap: 6px;
       }
-      .nav-icon { font-size: 17px; width: auto; }
-      .main-content {
-        width: 100%;
-        min-width: 0 !important;
-        height: auto !important;
-        min-height: 0;
-        padding: 12px 10px 22px !important;
-        overflow: visible !important;
-      }
-      .page-title {
-        font-size: clamp(17px, 5vw, 22px) !important;
-        line-height: 1.25;
-        margin: 4px 0 12px !important;
-        overflow-wrap: anywhere;
-      }
-      .action-bar {
-        justify-content: stretch;
-        gap: 7px;
-        padding: 9px !important;
-      }
-      .action-bar > *,
-      .info-footer-btns > *,
-      .modal-actions > * {
-        flex: 1 1 135px;
-      }
-      button, .pill-btn, .btn-blue, .btn-green, .btn-orange, .btn-red,
-      .btn-consult-classe, .sub-tab-btn {
-        min-height: 40px;
-        max-width: 100%;
-        white-space: normal;
-        touch-action: manipulation;
-      }
-      .pill-btn {
-        justify-content: center;
-        padding: 8px 11px !important;
-        font-size: 12px !important;
-      }
-      input, select, textarea {
-        max-width: 100%;
-        min-width: 0;
-        font-size: 16px !important;
-      }
-      input:not([type="checkbox"]):not([type="radio"]),
-      select, textarea {
-        width: 100%;
-        min-height: 42px;
-      }
-      textarea { min-height: 90px; }
-      label { max-width: 100%; overflow-wrap: anywhere; }
-      .form-group, .field-group, .form-row, .form-grid,
-      .dash-layout, .scolarite-grid, .split-two-col, .caisse-grid,
-      .info-grid, .fin-grid, .bulletin-summary-grid,
-      .stats-kpi-grid, .stats-grid-2 {
-        min-width: 0;
-        grid-template-columns: minmax(0, 1fr) !important;
-      }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
-      .fin-card, .famille-panel, .card, .panel, .section-card {
-        min-width: 0;
-        padding: 12px !important;
-      }
-      .famille-top-controls, .famille-amounts, .sub-tabs {
-        justify-content: flex-start;
-        gap: 8px;
-      }
-      .famille-amounts input { width: 100% !important; }
-      .table-wrap {
-        width: 100%;
-        max-width: 100%;
-        max-height: 58vh !important;
-        overflow: auto !important;
-        -webkit-overflow-scrolling: touch;
-      }
-      table {
-        min-width: 620px;
-        font-size: 11px !important;
-      }
-      th, td {
-        padding: 7px 6px !important;
-        white-space: nowrap;
-      }
-      .modal-backdrop {
-        align-items: flex-end;
-        padding: 8px !important;
-      }
-      .modal-box {
-        width: 100% !important;
-        max-width: none !important;
-        max-height: 88dvh !important;
-        padding: 14px !important;
-        border-radius: 14px 14px 8px 8px;
-        overflow-y: auto;
-      }
-      .modal-title { font-size: 16px !important; }
-      .bottom-legal-bar {
-        padding: 9px 10px !important;
-        gap: 8px;
+      .nav-icon { font-size: 14px; width: auto; }
+      .filter-bar {
         flex-direction: column;
         align-items: stretch;
+        gap: 6px;
+        padding: 8px;
       }
-      .legal-banner { min-width: 0 !important; width: 100%; }
-      .lock-body { padding: 16px 14px !important; }
-      .lock-title { font-size: 23px !important; }
-      .lock-logo-box { width: 118px; height: 118px; }
-      .auth-window { width: 100%; max-width: 100%; }
-      .stat-bar-row { grid-template-columns: 76px minmax(0,1fr) 58px; font-size: 10px; }
-      img, canvas, video { max-width: 100%; height: auto; }
-      pre, code { max-width: 100%; overflow-x: auto; }
-    }
-
-    @media (max-width: 380px) {
-      .main-content { padding-left: 8px !important; padding-right: 8px !important; }
-      .kpi-grid { grid-template-columns: 1fr !important; }
-      .nav-item { padding: 8px 9px !important; font-size: 9px !important; }
-      .page-title { font-size: 17px !important; }
-      .action-bar > *, .info-footer-btns > *, .modal-actions > * {
-        flex-basis: 100%;
+      .filter-bar input,
+      .filter-bar select,
+      .filter-bar button {
+        width: 100%;
+        min-height: 38px;
       }
-    }
-
-    @media (min-width: 641px) and (max-width: 900px) {
-      .main-content { padding: 12px 14px 20px; }
-      .sidebar { width: 185px; min-width: 185px; }
-      .page-title { font-size: 21px; }
-      .table-wrap { overflow-x: auto; }
+      table { font-size: 11px; }
+      th, td { padding: 6px 7px; }
+      .kpi-val { font-size: 20px; }
+      .big-caisse-value { font-size: 22px; }
+      .zf-legend-strip {
+        gap: 5px;
+        font-size: 10.5px;
+      }
+      .zf-legend-strip button {
+        margin-left: 0 !important;
+        width: 100%;
+      }
+      .bottom-legal-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 8px;
+      }
+      .btn-consult-classe { width: 100%; text-align: center; }
+      .legal-banner { min-width: 0; font-size: 10px; }
+      .modal-box {
+        padding: 12px;
+        max-height: 92vh;
+      }
+      .modal-actions {
+        flex-direction: column-reverse;
+      }
+      .modal-actions button { width: 100%; }
     }
 
   </style>
@@ -1070,14 +1099,6 @@
       </div>
     </header>
 
-    <div id="sync-alert-bar" class="sync-alert-bar hidden">
-      <span id="sync-alert-text"></span>
-      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <button id="btn-sync-now" class="btn-blue" type="button" onclick="syncNowRealtime(true)">🔄 Synchroniser en temps réel</button>
-        <button class="pill-btn superadmin-only" type="button" onclick="switchPage('archives')">💾 Sauvegardes locales</button>
-      </div>
-    </div>
-
     <div class="workspace">
       <aside class="sidebar">
         <ul class="nav-list" id="nav-list">
@@ -1090,8 +1111,8 @@
           <li class="nav-item" data-page="scolarite"><span class="nav-icon">💵</span><span>SCOLARITE ET PAIEMENT</span></li>
           <li class="nav-item" data-page="inscription"><span class="nav-icon">📝</span><span>INSCRIPTION</span></li>
           <li class="nav-item" data-page="caisse" id="nav-caisse"><span class="nav-icon">💰</span><span>CAISSE</span></li>
-          <li class="nav-item" data-page="statistiques"><span class="nav-icon">📊</span><span>STATISTIQUES</span></li>
-          <li class="nav-item superadmin-only-nav" data-page="utilisateurs" id="nav-utilisateurs"><span class="nav-icon">🔑</span><span>UTILISATEURS &amp; MDP</span></li>
+          <li class="nav-item" data-page="statistiques" id="nav-statistiques"><span class="nav-icon">📊</span><span>STATISTIQUES</span></li>
+          <li class="nav-item" data-page="utilisateurs"><span class="nav-icon">🔑</span><span>UTILISATEURS &amp; MDP</span></li>
           <li class="nav-item" data-page="archives"><span class="nav-icon">📁</span><span>ARCHIVES</span></li>
           <li class="nav-item" data-page="fin-annee"><span class="nav-icon">🗓️</span><span>FIN DE L'ANNEE</span></li>
         </ul>
@@ -1105,8 +1126,20 @@
       <main class="main-content">
         <div id="role-permission-banner" class="role-banner-note hidden"></div>
 
+        <div class="zf-legend-strip" id="zf-legend-strip">
+          <span>Repères couleur :</span>
+          <span class="zf-pill-vert">🟢 Vert : payé / validé / OK</span>
+          <span class="zf-pill-orange">🟠 Orange : partiel / rappel / brouillon</span>
+          <span class="zf-pill-rouge">🔴 Rouge : impayé / erreur / bloqué</span>
+          <span class="zf-pill-gris">⚪ Gris : case manquante</span>
+          <button class="btn-mini-edit" type="button" onclick="openDerniereActionModal()" style="margin-left:auto;">🕒 Dernière action / Que s'est-il passé ?</button>
+          <button class="btn-mini-edit" type="button" onclick="switchPage('apropos'); setTimeout(()=>document.getElementById('zf-guide-operateur')?.scrollIntoView({behavior:'smooth'}),80);">📖 Guide Zéro Friction</button>
+        </div>
+
+
         <section id="page-accueil" class="page-view">
           <h1 class="page-title">BIENVENUE DANS DIGI-SCHOOL</h1>
+          <div class="zf-banner"><span class="zf-banner-title">📍 Accueil → Tableau de bord</span><span class="zf-banner-guide">Regardez les couleurs : 🟢 tout est OK, 🟠 partiel, 🔴 impayé. Cliquez à gauche pour agir.</span></div>
           <div class="dash-layout">
             <div>
               <div class="chart-card">
@@ -1161,6 +1194,7 @@
 
         <section id="page-eleves" class="page-view hidden">
           <h1 class="page-title">Gestion des élèves</h1>
+          <div class="zf-banner"><span class="zf-banner-title">📍 Élèves → Liste & Fiches</span><span class="zf-banner-guide">Étape 1 : cherchez le nom ou la classe. Étape 2 : cliquez sur la ligne. Étape 3 : modifiez ou imprimez.</span></div>
           <div class="action-bar">
             <button class="pill-btn mutate-control" type="button" onclick="openEleveModal()">Ajouter un élève</button>
             <button class="pill-btn mutate-control" type="button" onclick="editSelectedEleve()">Modifier un élève</button>
@@ -1191,126 +1225,21 @@
         </section>
 
         <section id="page-enseignant" class="page-view hidden">
-          <h1 class="page-title">GESTION DES ENSEIGNANTS, POINTAGE &amp; SALAIRES</h1>
-
-          <div class="sub-tabs">
-            <button type="button" class="sub-tab-btn active" data-enstab="liste" onclick="switchEnseignantTab('liste')">👥 Liste des enseignants</button>
-            <button type="button" class="sub-tab-btn" data-enstab="pointage" onclick="switchEnseignantTab('pointage')">⏱️ Pointage des heures</button>
-            <button type="button" class="sub-tab-btn" data-enstab="salaires" onclick="switchEnseignantTab('salaires')">💵 Calcul &amp; Paie des salaires</button>
+          <h1 class="page-title">LISTE enseignant</h1>
+          <div class="action-bar">
+            <button class="pill-btn mutate-control" type="button" onclick="openEnseignantModal()">Nouveau +</button>
+            <button class="pill-btn mutate-control" type="button" onclick="editSelectedEnseignant()">Modifier ✏️</button>
+            <button class="pill-btn" type="button" onclick="printEnseignantsReport()">Imprimer 🖨️</button>
+            <button class="pill-btn danger superadmin-only" type="button" onclick="confirmDeleteSelectedEnseignant()">Supprimer 🗑️</button>
           </div>
 
-          <!-- ONGLET 1 : LISTE -->
-          <div id="ens-tab-liste">
-            <div class="action-bar">
-              <button class="pill-btn mutate-control" type="button" onclick="openEnseignantModal()">Nouveau +</button>
-              <button class="pill-btn mutate-control" type="button" onclick="editSelectedEnseignant()">Modifier ✏️</button>
-              <button class="pill-btn" type="button" onclick="printEnseignantsReport()">Imprimer 🖨️</button>
-              <button class="pill-btn danger superadmin-only" type="button" onclick="confirmDeleteSelectedEnseignant()">Supprimer 🗑️</button>
-            </div>
-
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>ID</th><th>NOM</th><th>PRENOM</th><th>SEXE</th><th>TITRE</th><th>ADRESSE</th><th>TEL</th><th>TAUX HORAIRE (FCFA/H)</th></tr>
-                </thead>
-                <tbody id="tbody-enseignants"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- ONGLET 2 : POINTAGE DES HEURES -->
-          <div id="ens-tab-pointage" class="hidden">
-            <div class="action-bar">
-              <button class="pill-btn" type="button" onclick="printPointagesReport()">Imprimer le relevé d'heures 🖨️</button>
-            </div>
-
-            <div class="filter-bar">
-              <label for="ptg-filter-mois">Mois</label>
-              <select id="ptg-filter-mois" onchange="renderPointages()">
-                <option value="">Tous</option>
-                <option>Octobre</option><option>Novembre</option><option>Décembre</option>
-                <option>Janvier</option><option>Février</option><option>Mars</option>
-                <option>Avril</option><option>Mai</option><option>Juin</option>
-              </select>
-              <label for="ptg-filter-ens">Enseignant</label>
-              <select id="ptg-filter-ens" onchange="renderPointages()"></select>
-              <span id="ptg-summary-badge" style="font-size:12px; font-weight:800; color:var(--navy);">Total : 0 h</span>
-            </div>
-
-            <div class="split-two-col">
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>DATE</th>
-                      <th>MOIS</th>
-                      <th>ENSEIGNANT</th>
-                      <th>CLASSE / MATIERE</th>
-                      <th>HEURES</th>
-                      <th>OBS.</th>
-                      <th>ACTION</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-pointages"></tbody>
-                </table>
-              </div>
-
-              <form class="side-form-card mutate-form" id="form-pointage" onsubmit="submitPointage(event)">
-                <div class="section-subtitle">Enregistrer un pointage d'heures</div>
-                <div class="form-row"><label for="ptg-ens">ENSEIGNANT</label><select id="ptg-ens" required></select></div>
-                <div class="form-row"><label for="ptg-date">DATE</label><input id="ptg-date" type="date" required /></div>
-                <div class="form-row">
-                  <label for="ptg-mois">MOIS</label>
-                  <select id="ptg-mois">
-                    <option>Octobre</option><option>Novembre</option><option selected>Décembre</option>
-                    <option>Janvier</option><option>Février</option><option>Mars</option>
-                    <option>Avril</option><option>Mai</option><option>Juin</option>
-                  </select>
-                </div>
-                <div class="form-row"><label for="ptg-heures">NOMBRE D'HEURES</label><input id="ptg-heures" type="number" step="0.5" min="0.5" value="2" required /></div>
-                <div class="form-row"><label for="ptg-classe">CLASSE / MATIERE</label><input id="ptg-classe" type="text" placeholder="Ex: 6ème — Maths" /></div>
-                <div class="form-row"><label for="ptg-obs">OBSERVATION</label><input id="ptg-obs" type="text" placeholder="Cours normal, rattrapage..." /></div>
-                <button class="btn-blue mutate-control" style="width:100%; margin-top:6px;" type="submit">Enregistrer le pointage ✓</button>
-              </form>
-            </div>
-          </div>
-
-          <!-- ONGLET 3 : CALCUL DES SALAIRES -->
-          <div id="ens-tab-salaires" class="hidden">
-            <div class="action-bar">
-              <button class="pill-btn" type="button" onclick="printSalairesReport()">Imprimer l'état des salaires 🖨️</button>
-            </div>
-
-            <div class="filter-bar">
-              <label for="sal-filter-mois">Mois de paie</label>
-              <select id="sal-filter-mois" onchange="renderSalairesEnseignants()">
-                <option>Octobre</option><option>Novembre</option><option selected>Décembre</option>
-                <option>Janvier</option><option>Février</option><option>Mars</option>
-                <option>Avril</option><option>Mai</option><option>Juin</option>
-              </select>
-              <span id="sal-total-badge" style="font-size:12px; font-weight:800; color:var(--navy);">Total net à payer : 0 FCFA</span>
-            </div>
-
-            <div class="table-wrap" style="margin-bottom:14px;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>ENSEIGNANT</th>
-                    <th>HEURES POINTEES</th>
-                    <th>TAUX (FCFA/H)</th>
-                    <th>SALAIRE BRUT</th>
-                    <th>PRIME (+)</th>
-                    <th>RETENUE (-)</th>
-                    <th>ACOMPTES (-)</th>
-                    <th>NET A PAYER</th>
-                    <th>STATUT</th>
-                    <th>ACTIONS</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-salaires-ens"></tbody>
-              </table>
-            </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>NOM</th><th>PRENOM</th><th>SEXE</th><th>TITRE</th><th>ADRESSE</th><th>tel</th></tr>
+              </thead>
+              <tbody id="tbody-enseignants"></tbody>
+            </table>
           </div>
         </section>
 
@@ -1382,6 +1311,7 @@
 
         <section id="page-bulletin" class="page-view hidden">
           <h1 class="page-title">BULLETIN DE NOTES</h1>
+          <div class="zf-banner"><span class="zf-banner-title">📍 Bulletins → Notes & Moyennes</span><span class="zf-banner-guide">Étape 1 : classe & élève. Étape 2 : notes /20. Étape 3 : vérifiez la moyenne puis enregistrez.</span></div>
           <div class="action-bar">
             <button class="pill-btn mutate-control" type="button" onclick="saveCurrentBulletin()">Enregistrer le bulletin ✓</button>
             <button class="pill-btn" type="button" onclick="printBulletinReport()">Imprimer le bulletin 🖨️</button>
@@ -1448,6 +1378,7 @@
 
         <section id="page-scolarite" class="page-view hidden">
           <h1 class="page-title">SCOLARITE ET PAIEMENT</h1>
+          <div class="zf-banner"><span class="zf-banner-title">📍 Caisse → Encaisser une scolarité</span><span class="zf-banner-guide">Étape 1 : choisissez l'élève. Étape 2 : tapez le montant (chiffres seuls). Étape 3 : confirmez et imprimez le reçu 80 mm.</span></div>
           <div class="action-bar">
             <button class="pill-btn payment-control mutate-control" type="button" onclick="focusPaymentForm()">Nouveau +</button>
             <button class="pill-btn payment-control mutate-control" type="button" onclick="openEditSelectedStudentLastPayment()">Modifier paiement ✏️</button>
@@ -1459,6 +1390,7 @@
             <button class="pill-btn" type="button" onclick="printRapport('reliquat')">Rapport par moi des élèves avec un reliquat +</button>
             <button class="pill-btn payment-control" type="button" onclick="openFamillesPage()">Paiement des familles +</button>
             <button class="pill-btn" type="button" onclick="printThermal80mmPayment()">Reçu 80mm 🧾</button>
+            <button class="pill-btn" type="button" onclick="scrollToPaiementsParMois()">Suivi par mois 📅</button>
             <button class="pill-btn" type="button" onclick="printScolariteReport()">Imprimer + 🖨️</button>
           </div>
 
@@ -1491,7 +1423,7 @@
               <div class="form-row"><label for="pay-classe">CLASSES</label><input id="pay-classe" type="text" readonly /></div>
               <div class="form-row"><label for="pay-date">DATE_PAIEMENT</label><input id="pay-date" type="date" /></div>
               <div class="form-row"><label for="pay-devait">MONTANT MENSUEL (1 MOIS)</label><input id="pay-devait" type="number" step="0.01" value="0" oninput="updatePaymentAllocationPreview()" /></div>
-              <div class="form-row"><label for="pay-apayer">A PAYEZ</label><input id="pay-apayer" type="number" step="0.01" value="0" oninput="updatePaymentAllocationPreview()" /></div>
+              <div class="form-row"><label for="pay-apayer">A PAYEZ</label><input id="pay-apayer" type="number" step="0.01" value="0" oninput="updatePaymentAllocationPreview()" /><div class="field-help">Chiffres uniquement, sans espace ni FCFA (ex. : 25000).</div></div>
               <div class="form-row">
                 <label for="pay-mois">Mois de départ :</label>
                 <select id="pay-mois" onchange="updatePaymentAllocationPreview()">
@@ -1504,6 +1436,87 @@
               <div id="pay-alloc-preview" class="alloc-preview-box">Répartition automatique plafonnée par mois.</div>
               <button id="btn-valider-paiement" class="btn-validate payment-control mutate-control" type="submit">Valider ✓</button>
             </form>
+          </div>
+
+          <!-- SOUS-MODULE : PAIEMENTS PAR MOIS -->
+          <div id="submodule-paiements-mois" class="submodule-box">
+            <div class="submodule-header">
+              <div class="submodule-title">📅 Sous-module : Paiements par mois &amp; États</div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <label for="pm-mois-select" style="font-weight:800; font-size:13px; color:var(--navy);">Mois :</label>
+                <select id="pm-mois-select" onchange="renderPaiementsParMois()" style="padding:6px 10px; border:1.5px solid #2563eb; border-radius:4px; font-weight:700;">
+                  <option value="Octobre">Octobre</option>
+                  <option value="Novembre">Novembre</option>
+                  <option value="Décembre" selected>Décembre</option>
+                  <option value="Janvier">Janvier</option>
+                  <option value="Février">Février</option>
+                  <option value="Mars">Mars</option>
+                  <option value="Avril">Avril</option>
+                  <option value="Mai">Mai</option>
+                  <option value="Juin">Juin</option>
+                </select>
+                <label for="pm-classe-filter" style="font-weight:800; font-size:13px; color:var(--navy);">Classe :</label>
+                <select id="pm-classe-filter" onchange="renderPaiementsParMois()" style="padding:6px 10px; border:1px solid #94a3b8; border-radius:4px; font-weight:600;"></select>
+                <button class="btn-green" type="button" onclick="printPaiementsMoisReport()">Imprimer état payés 🖨️</button>
+                <button class="btn-orange" type="button" onclick="printNonPayesMoisReport()">Imprimer non payés 🖨️</button>
+              </div>
+            </div>
+
+            <div class="pm-summary-strip">
+              <div class="pm-stat-card">
+                <div class="pm-stat-label">Mois sélectionné</div>
+                <div class="pm-stat-value" id="pm-stat-mois">Décembre</div>
+              </div>
+              <div class="pm-stat-card">
+                <div class="pm-stat-label">Élèves ayant payé</div>
+                <div class="pm-stat-value green" id="pm-stat-count">0 / 0</div>
+              </div>
+              <div class="pm-stat-card">
+                <div class="pm-stat-label">Total encaissé (mois)</div>
+                <div class="pm-stat-value green" id="pm-stat-total">0 FCFA</div>
+              </div>
+              <div class="pm-stat-card">
+                <div class="pm-stat-label">Élèves restant à payer</div>
+                <div class="pm-stat-value red" id="pm-stat-impayes">0</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>DATE PAIEMENT</th>
+                    <th>MATRICULE</th>
+                    <th>NOM &amp; PRÉNOM</th>
+                    <th>CLASSE</th>
+                    <th>MOIS</th>
+                    <th>MONTANT PAYÉ</th>
+                    <th>RESTE DU MOIS</th>
+                    <th>STATUT</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-paiements-mois"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- GRANDES CASES EN BAS : SOMME DES ENTRÉES, SORTIES ET SOLDE -->
+          <div class="big-caisse-grid">
+            <div class="big-caisse-card entrees">
+              <div class="big-caisse-label">Somme des Entrées</div>
+              <div class="big-caisse-value" id="scol-big-entrees">0 FCFA</div>
+              <div class="big-caisse-sub">Scolarité + Inscriptions + Autres entrées</div>
+            </div>
+            <div class="big-caisse-card sorties">
+              <div class="big-caisse-label">Somme des Sorties</div>
+              <div class="big-caisse-value" id="scol-big-sorties">0 FCFA</div>
+              <div class="big-caisse-sub">Total des dépenses enregistrées</div>
+            </div>
+            <div class="big-caisse-card solde">
+              <div class="big-caisse-label">Solde</div>
+              <div class="big-caisse-value" id="scol-big-solde">0 FCFA</div>
+              <div class="big-caisse-sub">Entrées − Sorties</div>
+            </div>
           </div>
         </section>
 
@@ -1539,7 +1552,7 @@
 
             <div class="table-wrap" style="max-width:780px; margin:0 auto;">
               <table>
-                <thead><tr><th>Matricule</th><th>Nom</th><th>Prenom</th><th>Classe</th><th>a payez (solde restant / enfant)</th></tr></thead>
+                <thead><tr><th>Matricule</th><th>Nom</th><th>Prenom</th><th>Classe</th><th>a payez (max 1 mois / enfant)</th></tr></thead>
                 <tbody id="tbody-famille-membres"></tbody>
               </table>
             </div>
@@ -1552,6 +1565,7 @@
 
         <section id="page-inscription" class="page-view hidden">
           <h1 class="page-title">GESTION DES INSCRIPTIONS</h1>
+          <div class="zf-banner"><span class="zf-banner-title">📍 Inscription → Nouvel élève / Famille</span><span class="zf-banner-guide">Étape 1 : saisissez la famille ou la classe. Étape 2 : vérifiez les aides sous les cases. Étape 3 : validez 1 fois.</span></div>
           <div class="action-bar">
             <button class="pill-btn mutate-control" type="button" onclick="resetInscriptionForm()">Nouvelle inscription +</button>
             <button class="pill-btn mutate-control" type="button" onclick="openEditSelectedInscriptionModal()">Modifier inscription ✏️</button>
@@ -1583,15 +1597,15 @@
               </div>
               <div class="form-row"><label for="insc-type">TYPE</label><select id="insc-type"><option value="Nouvelle inscription">Nouvelle inscription</option><option value="Réinscription">Réinscription</option></select></div>
               <div class="form-row"><label for="insc-classe">CLASSE (ID_NIVEAU)</label><select id="insc-classe" onchange="applyClassFeesToInscription()"></select></div>
-              <div class="form-row"><label for="insc-mat">MATRICULE</label><input id="insc-mat" type="text" required /></div>
-              <div class="form-row"><label for="insc-nom">NOM</label><input id="insc-nom" type="text" required /></div>
+              <div class="form-row"><label for="insc-mat">MATRICULE</label><input id="insc-mat" type="text" required /><div class="field-help">Ex. : 2026-0045 (code unique de l'élève).</div></div>
+              <div class="form-row"><label for="insc-nom">NOM</label><input id="insc-nom" type="text" required /><div class="field-help">Ex. : MBOUSSI (en majuscules, sans faute).</div></div>
               <div class="form-row"><label for="insc-prenom">PRENOM</label><input id="insc-prenom" type="text" required /></div>
               <div class="form-row"><label for="insc-sexe">SEXE</label><select id="insc-sexe"><option value="M">M (Garçon)</option><option value="F">F (Fille)</option></select></div>
               <div class="form-row"><label for="insc-ddn">DATE NAISSANCE</label><input id="insc-ddn" type="date" /></div>
               <div class="form-row"><label for="insc-ldn">LIEU NAISSANCE</label><input id="insc-ldn" type="text" /></div>
               <div class="form-row"><label for="insc-adresse">ADRESSE</label><input id="insc-adresse" type="text" /></div>
               <div class="form-row"><label for="insc-tuteur">TUTEUR</label><input id="insc-tuteur" type="text" /></div>
-              <div class="form-row"><label for="insc-numtut">NUM_TUTEUR</label><input id="insc-numtut" type="text" /></div>
+              <div class="form-row"><label for="insc-numtut">NUM_TUTEUR</label><input id="insc-numtut" type="text" /><div class="field-help">Ex. : 242 06 874 24 59 (indicatif + numéro WhatsApp).</div></div>
               <div class="form-row"><label for="insc-frais-insc">FRAIS INSCRIPTION</label><input id="insc-frais-insc" type="number" min="0" value="0" required /></div>
               <div class="form-row"><label for="insc-frais-base">FRAIS DE PAIEMENT</label><input id="insc-frais-base" type="number" min="0" value="0" oninput="computeInscriptionNet()" /></div>
               <div class="form-row"><label for="insc-reduction">REDUCTION (FCFA)</label><input id="insc-reduction" type="number" min="0" value="0" oninput="computeInscriptionNet()" /></div>
@@ -1603,6 +1617,7 @@
 
         <section id="page-caisse" class="page-view hidden">
           <h1 class="page-title">GESTION DE LA CAISSE</h1>
+          <div class="zf-banner"><span class="zf-banner-title">📍 Caisse → Entrées, Sorties & Solde</span><span class="zf-banner-guide">Vérifiez toujours le motif et la date. Règle d'or : ne supprimez jamais un paiement sans motif.</span></div>
           <div class="action-bar" style="justify-content:flex-end;">
             <button class="pill-btn" type="button" onclick="printEntreesReport()">Imprimer les entrées de caisse 🖨️</button>
             <button class="pill-btn" type="button" onclick="printSortiesReport()">Imprimer le Rapport des sortie de caisse 🖨️</button>
@@ -1652,24 +1667,6 @@
                 <div class="form-row"><label for="sortie-date">date_sortie</label><input id="sortie-date" type="date" required /></div>
                 <div style="text-align:right; margin-top:6px;"><button class="btn-blue mutate-control" type="submit">ENREGISTRE SORTIE</button></div>
               </form>
-
-              <form class="acompte-box mutate-form" id="form-acompte" onsubmit="submitAcompteCaisse(event)">
-                <div class="acompte-title">Acompte sur salaire (- Avance)</div>
-                <div class="form-row"><label for="acompte-ens">enseignant</label><select id="acompte-ens" required></select></div>
-                <div class="form-row"><label for="acompte-op">operateur</label><input id="acompte-op" type="text" required /></div>
-                <div class="form-row"><label for="acompte-montant">MONTANT</label><input id="acompte-montant" type="number" min="1" value="0" required /></div>
-                <div class="form-row">
-                  <label for="acompte-mois">Mois à déduire :</label>
-                  <select id="acompte-mois">
-                    <option>Octobre</option><option>Novembre</option><option selected>Décembre</option>
-                    <option>Janvier</option><option>Février</option><option>Mars</option>
-                    <option>Avril</option><option>Mai</option><option>Juin</option>
-                  </select>
-                </div>
-                <div class="form-row"><label for="acompte-date">date_acompte</label><input id="acompte-date" type="date" required /></div>
-                <div class="form-row"><label for="acompte-motif">observation</label><input id="acompte-motif" type="text" placeholder="Ex: Avance sur salaire" /></div>
-                <div style="text-align:right; margin-top:6px;"><button class="btn-orange mutate-control" type="submit">ENREGISTRER ACOMPTE</button></div>
-              </form>
             </div>
           </div>
 
@@ -1700,15 +1697,113 @@
               <tbody id="tbody-sorties"></tbody>
             </table>
           </div>
+        </section>
 
-          <h3 style="color:#b45309; font-size:15px; margin:14px 0 6px;">Registre des acomptes sur salaire (liés aux sorties de caisse &amp; déduits sur salaire)</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>ID Acompte</th><th>Enseignant</th><th>Montant</th><th>Mois</th><th>Date</th><th>Sortie Caisse</th><th>Statut</th><th>ACTION</th></tr>
-              </thead>
-              <tbody id="tbody-acomptes"></tbody>
-            </table>
+        
+        <section id="page-statistiques" class="page-view hidden">
+          <h1 class="page-title">STATISTIQUES — REPÈRE COMPTABLE &amp; ADMINISTRATIF</h1>
+          <div class="zf-banner">
+            <span class="zf-banner-title">📍 Statistiques → Pilotage Année / Trimestre / Mois</span>
+            <span class="zf-banner-guide">Vue consolidée : payés, impayés (dès le 1er), entrées, sorties, solde, taux de recouvrement, effectifs &amp; export CSV/Impression.</span>
+          </div>
+
+          <div class="stats-toolbar">
+            <div class="stats-period-tabs" id="stats-period-tabs">
+              <button type="button" class="stats-tab-btn active" data-gran="annee" onclick="setStatsGranularity('annee')">📅 Année scolaire</button>
+              <button type="button" class="stats-tab-btn" data-gran="trimestre" onclick="setStatsGranularity('trimestre')">🗂️ Trimestre</button>
+              <button type="button" class="stats-tab-btn" data-gran="mois" onclick="setStatsGranularity('mois')">📆 Mois</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <select id="stats-trimestre-select" class="hidden" onchange="renderStatistiques()" style="padding:5px 8px; border:1px solid #94a3b8; border-radius:4px; font-weight:700;">
+                <option value="T1">T1 — Oct, Nov, Déc</option>
+                <option value="T2">T2 — Jan, Fév, Mars</option>
+                <option value="T3">T3 — Avril, Mai, Juin</option>
+              </select>
+              <select id="stats-mois-select" class="hidden" onchange="renderStatistiques()" style="padding:5px 8px; border:1px solid #94a3b8; border-radius:4px; font-weight:700;">
+                <option value="OCT">Octobre</option><option value="NOV">Novembre</option><option value="DEC" selected>Décembre</option>
+                <option value="JAN">Janvier</option><option value="FEV">Février</option><option value="MARS">Mars</option>
+                <option value="AVRIL">Avril</option><option value="MAI">Mai</option><option value="JUIN">Juin</option>
+              </select>
+              <select id="stats-classe-select" onchange="renderStatistiques()" style="padding:5px 8px; border:1px solid #94a3b8; border-radius:4px; font-weight:700;">
+                <option value="">Toutes les classes</option>
+              </select>
+              <button type="button" class="btn-blue" onclick="exportStatistiquesCsv()">Exporter CSV 📊</button>
+              <button type="button" class="btn-green" onclick="printStatistiquesReport()">Imprimer rapport 🖨️</button>
+            </div>
+          </div>
+
+          <div class="stats-kpi-grid">
+            <div class="stats-kpi-card green">
+              <div class="stats-kpi-label">Total Payé (Scolarité)</div>
+              <div class="stats-kpi-val" id="st-total-paye">0 FCFA</div>
+              <div class="stats-kpi-sub" id="st-sub-paye">0 règlement(s)</div>
+            </div>
+            <div class="stats-kpi-card red">
+              <div class="stats-kpi-label">Total Impayés (Exigible)</div>
+              <div class="stats-kpi-val" id="st-total-impaye">0 FCFA</div>
+              <div class="stats-kpi-sub" id="st-sub-impaye">0 élève(s) en retard</div>
+            </div>
+            <div class="stats-kpi-card blue">
+              <div class="stats-kpi-label">Entrées Caisse (Global)</div>
+              <div class="stats-kpi-val" id="st-total-entrees">0 FCFA</div>
+              <div class="stats-kpi-sub" id="st-sub-sorties">Sorties : 0 FCFA</div>
+            </div>
+            <div class="stats-kpi-card orange">
+              <div class="stats-kpi-label">Solde Net &amp; Recouvrement</div>
+              <div class="stats-kpi-val" id="st-solde-net">0 FCFA</div>
+              <div class="stats-kpi-sub" id="st-taux-rec">Taux : 0%</div>
+            </div>
+          </div>
+
+          <div class="stats-grid-2">
+            <div class="stats-panel">
+              <div class="stats-panel-title">
+                <span>📊 Payés vs Impayés par Mois scolaire</span>
+                <span style="font-size:11px; color:#15803d;">■ Payé &nbsp; <span style="color:#dc2626;">■ Impayé</span></span>
+              </div>
+              <div id="stats-monthly-bars"></div>
+            </div>
+
+            <div class="stats-panel">
+              <div class="stats-panel-title">
+                <span>🏛️ Synthèse Administrative &amp; Effectifs</span>
+                <span id="st-period-badge" class="badge-role">Année</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Indicateur</th><th>Valeur</th></tr></thead>
+                  <tbody id="tbody-stats-admin"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-panel">
+            <div class="stats-panel-title">
+              <span>🗂️ Tableau Comptable par Trimestre (T1, T2, T3)</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Trimestre</th><th>Mois</th><th>Attendu</th><th>Payé</th><th>Impayé</th><th>Taux</th></tr>
+                </thead>
+                <tbody id="tbody-stats-trimestres"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="stats-panel">
+            <div class="stats-panel-title">
+              <span>🏫 Tableau Comptable &amp; Administratif par Classe</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Classe</th><th>Effectif</th><th>À jour</th><th>En retard</th><th>Attendu</th><th>Payé</th><th>Impayé</th><th>Taux</th></tr>
+                </thead>
+                <tbody id="tbody-stats-classes"></tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -1743,69 +1838,6 @@
           </div>
         </section>
 
-                <section id="page-statistiques" class="page-view hidden">
-          <h1 class="page-title">STATISTIQUES &amp; ANALYSES</h1>
-          <div class="action-bar">
-            <button class="pill-btn" type="button" onclick="renderStatistiques()">Actualiser 🔄</button>
-            <button class="pill-btn" type="button" onclick="printStatistiquesReport()">Imprimer le rapport statistique 🖨️</button>
-          </div>
-
-          <div class="filter-bar">
-            <label for="stat-granularity">Périodicité</label>
-            <select id="stat-granularity" onchange="onStatGranularityChange()">
-              <option value="annee">Par Année</option>
-              <option value="trimestre">Par Trimestre</option>
-              <option value="mois">Par Mois</option>
-            </select>
-
-            <label for="stat-period-value" id="stat-period-label" class="hidden">Sélection</label>
-            <select id="stat-period-value" class="hidden" onchange="renderStatistiques()"></select>
-
-            <label for="stat-filter-classe">Classe</label>
-            <select id="stat-filter-classe" onchange="renderStatistiques()"></select>
-
-            <span id="stat-period-badge" style="font-size:12px; font-weight:800; color:var(--navy);">Année complète</span>
-          </div>
-
-          <div class="stats-kpi-grid">
-            <div class="kpi-card"><div class="kpi-label">Effectif ciblé</div><div class="kpi-val" id="stat-kpi-eleves">0</div><div class="kpi-unit" id="stat-kpi-sexe">0 F / 0 G</div></div>
-            <div class="kpi-card"><div class="kpi-label">Recettes (période)</div><div class="kpi-val green" id="stat-kpi-recettes">0</div><div class="kpi-unit">FCFA</div></div>
-            <div class="kpi-card"><div class="kpi-label">Dépenses (période)</div><div class="kpi-val red" id="stat-kpi-depenses">0</div><div class="kpi-unit">FCFA</div></div>
-            <div class="kpi-card"><div class="kpi-label">Solde net (période)</div><div class="kpi-val" id="stat-kpi-solde">0</div><div class="kpi-unit">FCFA</div></div>
-            <div class="kpi-card"><div class="kpi-label">Taux de recouvrement</div><div class="kpi-val green" id="stat-kpi-taux">0%</div><div class="kpi-unit">sur dû échu</div></div>
-            <div class="kpi-card"><div class="kpi-label">Élèves avec impayé</div><div class="kpi-val red" id="stat-kpi-impayes">0</div><div class="kpi-unit">élève(s)</div></div>
-          </div>
-
-          <div class="stats-grid-2">
-            <div class="chart-card">
-              <div class="chart-title">Recouvrement par Classe (%)</div>
-              <div id="stat-bars-classes"></div>
-            </div>
-            <div class="chart-card">
-              <div class="chart-title">Répartition des Mentions (Bulletins)</div>
-              <div id="stat-bars-mentions"></div>
-            </div>
-          </div>
-
-          <div class="chart-card">
-            <div class="chart-title">Évolution Mensuelle (Octobre à Juin)</div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>MOIS</th>
-                    <th>PAIEMENTS SCOLARITE</th>
-                    <th>AUTRES ENTREES</th>
-                    <th>DEPENSES / SORTIES</th>
-                    <th>SOLDE NET</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-stat-evolution"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
         <section id="page-archives" class="page-view hidden">
           <h1 class="page-title">ARCHIVES &amp; SAUVEGARDES</h1>
           <div class="action-bar">
@@ -1815,32 +1847,6 @@
           </div>
           <div class="table-wrap">
             <table><thead><tr><th>ID ARCHIVE</th><th>ANNEE SCOLAIRE</th><th>DATE ARCHIVAGE</th><th>ELEVES</th><th>PAIEMENTS</th><th>SOLDE CAISSE (FCFA)</th><th>ACTIONS</th></tr></thead><tbody id="tbody-archives"></tbody></table>
-          </div>
-
-          <div id="local-backups-panel" class="superadmin-only" style="margin-top:20px;">
-            <div class="section-subtitle" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <span>🛡️ Sauvegardes locales automatiques en temps réel (Super Admin uniquement)</span>
-              <div style="display:flex; gap:8px;">
-                <button class="btn-green" type="button" onclick="createLocalAutoBackup('Sauvegarde manuelle', true)">+ Créer un point de restauration</button>
-                <button class="pill-btn danger" type="button" onclick="clearLocalAutoBackups()">Vider l'historique</button>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>DATE / HEURE</th>
-                    <th>RAISON</th>
-                    <th>ELEVES</th>
-                    <th>PAIEMENTS</th>
-                    <th>SOLDE CAISSE (FCFA)</th>
-                    <th>ETAT SYNC</th>
-                    <th>ACTIONS (SUPER ADMIN)</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-local-backups"></tbody>
-              </table>
-            </div>
           </div>
         </section>
 
@@ -1890,6 +1896,37 @@
               <button class="btn-blue" type="button" onclick="openAuthScreen()">paramètres</button>
             </div>
           </div>
+
+          <div class="zf-guide-box" id="zf-guide-operateur">
+            <h3 style="color:var(--navy); margin-bottom:6px;">📖 DIGI-SCHOOL — Guide opérateur « Zéro friction » (prêt à imprimer)</h3>
+            <p><strong>En 3 lignes :</strong> Un dossier = un élève • Regardez la couleur et le message après chaque clic • En cas de doute, n'effacez rien et appelez l'administrateur.</p>
+            <div class="zf-guide-grid">
+              <div class="zf-guide-col">
+                <h4>1. Codes couleur « feu tricolore »</h4>
+                <p>🟢 <strong>Vert</strong> : payé / validé / OK &nbsp;|&nbsp; 🟠 <strong>Orange</strong> : partiel / rappel<br/>🔴 <strong>Rouge</strong> : impayé / erreur / bloqué &nbsp;|&nbsp; ⚪ <strong>Gris</strong> : case manquante</p>
+              </div>
+              <div class="zf-guide-col">
+                <h4>2. Règle d'or &amp; Pannes rapides</h4>
+                <p>• <strong>Rien ne se passe</strong> : attendez 3 s, cliquez 1 fois.<br/>• <strong>Ne débranchez jamais</strong> la clé USB/câble pendant une sauvegarde.</p>
+              </div>
+              <div class="zf-guide-col">
+                <h4>3. Reçu 80 mm (anti-litige)</h4>
+                <p>Contient : N° reçu unique, détail des mois (Oct–Juin), total annuel, déjà payé, reste exact, caissier, date et heure.</p>
+              </div>
+              <div class="zf-guide-col">
+                <h4>4. Rôles &amp; Accès</h4>
+                <p>Super Admin / Promoteur : tout • Directeur : pédagogique • Gestionnaire : caisse &amp; reçus • Enseignant : notes.</p>
+              </div>
+            </div>
+            <div class="zf-journal-card">
+              <div class="zf-journal-head">
+                <strong style="color:var(--navy);">🕒 Journal « Que s'est-il passé ? » (Dernières actions)</strong>
+                <button class="btn-mini-edit" type="button" onclick="renderActivityJournal()">Actualiser</button>
+              </div>
+              <ul class="zf-journal-list" id="zf-journal-list"></ul>
+            </div>
+          </div>
+
         </section>
       </main>
     </div>
@@ -1925,6 +1962,7 @@
     const MONTH_INDEX_BY_CALENDAR = {
       9: 1, 10: 2, 11: 3, 0: 4, 1: 5, 2: 6, 3: 7, 4: 8, 5: 9
     };
+    const BILLING_START_DAY = 1; // Exigible dès le 1er jour de chaque mois
 
     const defaultState = {
       connectionMode: "Supabase (oawgujewloglxovtpchf)",
@@ -1941,16 +1979,11 @@
       serverConfig: { addr: SUPABASE_URL, db: "postgres", user: "anon" },
       eleves: [],
       enseignants: [],
-      pointages: [],
-      salairesPaiements: [],
-      acomptes: [],
       matieres: [],
       bulletins: {},
       inscriptions: [],
       paiements: [],
       lastPaiement: null,
-      lastIndividualPaymentReceipts: {},
-      lastFamilyPaymentReceipts: {},
       entrees: [],
       sorties: [],
       archives: [],
@@ -1967,8 +2000,6 @@
     let state = loadState();
     let lastSerialized = JSON.stringify(state);
     let currentFamilleAllocations = [];
-    let lastIndividualPaymentReceipt = null;
-    let lastFamilyPaymentReceipt = null;
 
     const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
@@ -2009,9 +2040,7 @@
           const loaded = {
             ...structuredClone(defaultState),
             ...parsed,
-            bulletins: parsed.bulletins || {}, pointages: parsed.pointages || [], salairesPaiements: parsed.salairesPaiements || [], acomptes: parsed.acomptes || [],
-            lastIndividualPaymentReceipts: parsed.lastIndividualPaymentReceipts || {},
-            lastFamilyPaymentReceipts: parsed.lastFamilyPaymentReceipts || {},
+            bulletins: parsed.bulletins || {},
             schoolInfo: { ...structuredClone(defaultState.schoolInfo), ...(parsed.schoolInfo || {}) }
           };
           state = loaded;
@@ -2401,445 +2430,277 @@
         recalculateNotesCount();
         lastSerialized = JSON.stringify(state);
         localStorage.setItem(STORAGE_KEY, lastSerialized);
-        renderAll();
+    
+    renderAll();
       } catch (err) {
         console.error("Lecture Supabase impossible :", err);
       }
     }
 
-
-    // === GESTION HORS-LIGNE, TEMPS REEL & SAUVEGARDES LOCALES AUTO ===
-    const LOCAL_BACKUPS_KEY = "DIGI_SCHOOL_LOCAL_BACKUPS_V1";
-    const PENDING_SYNC_KEY = "DIGI_SCHOOL_PENDING_SYNC_V1";
-    const MAX_LOCAL_BACKUPS = 20;
-
-    let isOnlineStatus = navigator.onLine;
-    let hasPendingSync = localStorage.getItem(PENDING_SYNC_KEY) === "1";
-    let realtimeChannel = null;
-    let lastBackupHash = "";
-
-    function setPendingSync(flag) {
-      hasPendingSync = Boolean(flag);
-      localStorage.setItem(PENDING_SYNC_KEY, hasPendingSync ? "1" : "0");
-      updateConnectionUI();
-    }
-
-    function updateConnectionUI(customMsg = "") {
-      const pill = document.getElementById("live-sync-pill");
-      const bar = document.getElementById("sync-alert-bar");
-      const text = document.getElementById("sync-alert-text");
-      const btnSync = document.getElementById("btn-sync-now");
-      const badge = document.getElementById("connection-badge");
-      if (!bar || !text || !pill) return;
-
-      // Verrouillage total de l'application pendant une coupure Internet.
-      let offlineBlocker = document.getElementById("offline-work-blocker");
-      if (!isOnlineStatus) {
-        if (!offlineBlocker) {
-          offlineBlocker = document.createElement("div");
-          offlineBlocker.id = "offline-work-blocker";
-          offlineBlocker.setAttribute("role", "alertdialog");
-          offlineBlocker.setAttribute("aria-modal", "true");
-          offlineBlocker.innerHTML = `
-            <div class="offline-work-card">
-              <div class="offline-work-icon">⚠️</div>
-              <h2>CONNEXION INTERNET INTERROMPUE</h2>
-              <p>TRAVAIL BLOQUÉ</p>
-              <span>Vous ne pouvez plus utiliser DIGI-SCHOOL pour le moment.</span>
-              <span class="offline-work-wait">L'application se débloquera automatiquement dès le retour de la connexion Internet.</span>
-            </div>`;
-          document.body.appendChild(offlineBlocker);
-        }
-      } else if (offlineBlocker) {
-        offlineBlocker.remove();
-      }
-
-      bar.classList.remove("hidden", "offline", "pending", "realtime");
-      pill.classList.remove("offline", "pending");
-
-      if (!isOnlineStatus) {
-        bar.classList.add("offline");
-        pill.classList.add("offline");
-        pill.textContent = "● Hors ligne (Sauvegarde locale active)";
-        if (badge) badge.textContent = "Mode : Hors ligne — Sauvegarde locale en réel";
-        text.textContent = customMsg || "⚠️ Aucune connexion internet détectée. Vos données sont enregistrées automatiquement en local et prêtes à être synchronisées dès le retour du réseau.";
-        if (btnSync) btnSync.textContent = "🔄 Réessayer la connexion";
-      } else if (hasPendingSync) {
-        bar.classList.add("pending");
-        pill.classList.add("pending");
-        pill.textContent = "● En ligne (Sync en attente)";
-        if (badge) badge.textContent = "Mode : En ligne — Modifications locales non synchronisées";
-        text.textContent = customMsg || "⏳ Connexion rétablie ! Des modifications locales attendent d'être synchronisées avec le serveur Supabase.";
-        if (btnSync) btnSync.textContent = "🔄 Synchroniser en temps réel";
-      } else {
-        bar.classList.add("hidden");
-        pill.textContent = `● Temps réel OK (${new Date().toLocaleTimeString("fr-FR")})`;
-        if (badge) badge.textContent = `Mode : Supabase Temps réel (${SCHOOL_ID})`;
-      }
-    }
-
-    function loadLocalAutoBackups() {
-      try {
-        const raw = localStorage.getItem(LOCAL_BACKUPS_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function createLocalAutoBackup(reason = "Sauvegarde auto", force = false) {
-      try {
-        const { soldeCaisse } = getCaisseTotals();
-        const snapshot = {
-          eleves: state.eleves,
-          enseignants: state.enseignants,
-          classesFrais: state.classesFrais,
-          matieres: state.matieres,
-          bulletins: state.bulletins,
-          inscriptions: state.inscriptions,
-          paiements: state.paiements,
-          entrees: state.entrees,
-          sorties: state.sorties,
-          archives: state.archives,
-          schoolInfo: state.schoolInfo,
-          academicYear: state.academicYear,
-          users: state.users
-        };
-        const hash = `${state.eleves.length}-${state.paiements.length}-${state.entrees.length}-${state.sorties.length}-${state.inscriptions.length}-${soldeCaisse}-${state.notesCount}`;
-        if (!force && hash === lastBackupHash) return;
-        lastBackupHash = hash;
-
-        const backups = loadLocalAutoBackups();
-        backups.unshift({
-          id: "LBK-" + Date.now(),
-          timestamp: new Date().toISOString(),
-          dateLabel: new Date().toLocaleString("fr-FR"),
-          reason,
-          elevesCount: state.eleves.length,
-          paiementsCount: state.paiements.length,
-          soldeCaisse,
-          synced: !hasPendingSync && isOnlineStatus,
-          snapshot: structuredClone(snapshot)
-        });
-        while (backups.length > MAX_LOCAL_BACKUPS) backups.pop();
-        localStorage.setItem(LOCAL_BACKUPS_KEY, JSON.stringify(backups));
-        renderLocalAutoBackups();
-      } catch (err) {
-        console.error("Erreur sauvegarde locale :", err);
-      }
-    }
-
-    function renderLocalAutoBackups() {
-      const tbody = document.getElementById("tbody-local-backups");
-      if (!tbody) return;
-      const backups = loadLocalAutoBackups();
-      if (!isSuperAdmin()) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:12px; color:#b91c1c; font-weight:700;">Accès réservé au Super Admin.</td></tr>`;
-        return;
-      }
-      if (!backups.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:12px; color:#64748b;">Aucune sauvegarde locale enregistrée.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = backups.map((b) => `
-        <tr>
-          <td><strong>${escapeHtml(b.dateLabel)}</strong></td>
-          <td>${escapeHtml(b.reason)}</td>
-          <td>${b.elevesCount}</td>
-          <td>${b.paiementsCount}</td>
-          <td>${b.soldeCaisse}</td>
-          <td><span class="backup-badge">${b.synced ? "Synchronisé" : "Local uniquement"}</span></td>
-          <td style="display:flex; gap:6px;">
-            <button type="button" class="btn-blue" onclick="restoreLocalAutoBackup('${b.id}')">Restaurer ↺</button>
-            <button type="button" class="pill-btn" onclick="downloadLocalAutoBackup('${b.id}')">.json ⬇️</button>
-            <button type="button" class="btn-mini-del" onclick="deleteLocalAutoBackup('${b.id}')">✕</button>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    function restoreLocalAutoBackup(backupId) {
-      if (!isSuperAdmin()) {
-        openSimpleModal("Accès refusé", "Seul le Super Admin peut restaurer une sauvegarde locale.");
-        return;
-      }
-      const backup = loadLocalAutoBackups().find((b) => b.id === backupId);
-      if (!backup?.snapshot) return;
-      requestConfirmation(
-        "Confirmation — Restaurer la sauvegarde locale",
-        `Voulez-vous restaurer l'état du ${backup.dateLabel} (${backup.elevesCount} élève(s), ${backup.paiementsCount} paiement(s), caisse : ${backup.soldeCaisse} FCFA) ?`,
-        () => {
-          Object.assign(state, structuredClone(backup.snapshot));
-          sortAllStateByIdAsc();
-          recalculateNotesCount();
-          lastSerialized = JSON.stringify(state);
-          localStorage.setItem(STORAGE_KEY, lastSerialized);
-          setPendingSync(true);
-          renderAll();
-          if (isOnlineStatus) syncNowRealtime(false);
-          openSimpleModal("Restauration réussie", `Les données du ${backup.dateLabel} ont été restaurées avec succès.`);
-        }
-      );
-    }
-
-    function downloadLocalAutoBackup(backupId) {
-      if (!isSuperAdmin()) return;
-      const backup = loadLocalAutoBackups().find((b) => b.id === backupId);
-      if (!backup) return;
-      const blob = new Blob([JSON.stringify(backup.snapshot, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `DIGI_SCHOOL_backup_${backup.id}.json`;
-      a.click();
-    }
-
-    function deleteLocalAutoBackup(backupId) {
-      if (!isSuperAdmin()) return;
-      const backups = loadLocalAutoBackups().filter((b) => b.id !== backupId);
-      localStorage.setItem(LOCAL_BACKUPS_KEY, JSON.stringify(backups));
-      renderLocalAutoBackups();
-    }
-
-    function clearLocalAutoBackups() {
-      if (!isSuperAdmin()) return;
-      requestConfirmation(
-        "Vider l'historique des sauvegardes locales",
-        "Voulez-vous supprimer toutes les sauvegardes automatiques locales ?",
-        () => {
-          localStorage.removeItem(LOCAL_BACKUPS_KEY);
-          renderLocalAutoBackups();
-        }
-      );
-    }
-
-    async function syncNowRealtime(showToast = false) {
-      if (!navigator.onLine) {
-        isOnlineStatus = false;
-        updateConnectionUI();
-        if (showToast) {
-          openSimpleModal("Hors ligne", "Aucune connexion internet. Vos données restent sauvegardées localement et seront synchronisées dès le retour du réseau.");
-        }
-        return;
-      }
-      isOnlineStatus = true;
-      if (!sb) return;
-      try {
-        await syncAllToSupabase();
-        await loadFromSupabaseTables();
-        setPendingSync(false);
-        startRealtimeSubscription();
-        if (showToast) {
-          openSimpleModal("Synchronisation réussie", "La base locale et Supabase sont maintenant synchronisées en temps réel.");
-        }
-      } catch (err) {
-        isOnlineStatus = false;
-        setPendingSync(true);
-        updateConnectionUI("⚠️ Échec de la synchronisation avec Supabase. Vérifiez votre connexion internet.");
-      }
-    }
-
-    function startRealtimeSubscription() {
-      if (!sb || realtimeChannel) return;
-      try {
-        realtimeChannel = sb
-          .channel("digi-school-realtime")
-          .on("postgres_changes", { event: "*", schema: "public" }, () => {
-            if (navigator.onLine) {
-              loadFromSupabaseTables();
-              createLocalAutoBackup("Mise à jour temps réel");
-            }
-          })
-          .subscribe((status) => {
-            if (status === "SUBSCRIBED") {
-              isOnlineStatus = navigator.onLine;
-              updateConnectionUI();
-            }
-          });
-      } catch (err) {
-        console.warn("Realtime indisponible :", err);
-      }
-    }
-
-    window.addEventListener("online", () => {
-      isOnlineStatus = true;
-      updateConnectionUI("🌐 Connexion rétablie ! Cliquez sur « Synchroniser en temps réel » pour envoyer vos modifications locales.");
-      if (hasPendingSync) syncNowRealtime(false);
-      else startRealtimeSubscription();
-    });
-
-    window.addEventListener("offline", () => {
-      isOnlineStatus = false;
-      updateConnectionUI();
-      createLocalAutoBackup("Coupure réseau (auto)", true);
-    });
-
-    // === MODULE STATISTIQUES (PAR MOIS / TRIMESTRE / ANNEE) ===
-    const TRIMESTRE_MONTHS = {
-      "Trimestre 1": ["OCT", "NOV", "DEC"],
-      "Trimestre 2": ["JAN", "FEV", "MARS"],
-      "Trimestre 3": ["AVRIL", "MAI", "JUIN"]
+    let statsGranularity = "annee";
+    const TRIMESTRES = {
+      T1: { label: "Trimestre 1", codes: ["OCT", "NOV", "DEC"], monthsLabel: "Oct, Nov, Déc" },
+      T2: { label: "Trimestre 2", codes: ["JAN", "FEV", "MARS"], monthsLabel: "Jan, Fév, Mars" },
+      T3: { label: "Trimestre 3", codes: ["AVRIL", "MAI", "JUIN"], monthsLabel: "Avril, Mai, Juin" }
     };
 
-    function onStatGranularityChange() {
-      const gran = document.getElementById("stat-granularity")?.value || "annee";
-      const lbl = document.getElementById("stat-period-label");
-      const sel = document.getElementById("stat-period-value");
-      if (!lbl || !sel) return;
-
-      if (gran === "annee") {
-        lbl.classList.add("hidden");
-        sel.classList.add("hidden");
-      } else if (gran === "trimestre") {
-        lbl.classList.remove("hidden");
-        sel.classList.remove("hidden");
-        lbl.textContent = "Trimestre";
-        sel.innerHTML = ["Trimestre 1", "Trimestre 2", "Trimestre 3"]
-          .map((t) => `<option value="${t}">${t}</option>`).join("");
-      } else {
-        lbl.classList.remove("hidden");
-        sel.classList.remove("hidden");
-        lbl.textContent = "Mois";
-        sel.innerHTML = LONG_MONTHS
-          .map((m) => `<option value="${LONG_TO_CODE[m]}">${m}</option>`).join("");
-      }
+    function setStatsGranularity(gran) {
+      statsGranularity = gran;
+      document.querySelectorAll(".stats-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.gran === gran));
+      document.getElementById("stats-trimestre-select")?.classList.toggle("hidden", gran !== "trimestre");
+      document.getElementById("stats-mois-select")?.classList.toggle("hidden", gran !== "mois");
       renderStatistiques();
     }
 
-    function getActiveStatMonths() {
-      const gran = document.getElementById("stat-granularity")?.value || "annee";
-      const val = document.getElementById("stat-period-value")?.value || "";
-      if (gran === "trimestre" && TRIMESTRE_MONTHS[val]) return { label: val, codes: TRIMESTRE_MONTHS[val] };
-      if (gran === "mois" && val) {
-        const longName = LONG_MONTHS.find((m) => LONG_TO_CODE[m] === val) || val;
-        return { label: longName, codes: [val] };
+    function getActivePeriodMonthCodes() {
+      const now = new Date();
+      const elapsed = getElapsedSchoolMonthsCount(now);
+      if (statsGranularity === "mois") {
+        const mCode = document.getElementById("stats-mois-select")?.value || "DEC";
+        return [mCode];
       }
-      return { label: `Année ${state.academicYear}`, codes: [...MONTHS] };
+      if (statsGranularity === "trimestre") {
+        const tKey = document.getElementById("stats-trimestre-select")?.value || "T1";
+        const tCodes = TRIMESTRES[tKey]?.codes || MONTHS;
+        const elapsedCodes = MONTHS.slice(0, Math.max(1, elapsed));
+        const inter = tCodes.filter((c) => elapsedCodes.includes(c));
+        return inter.length ? inter : tCodes;
+      }
+      return MONTHS.slice(0, Math.max(1, elapsed));
+    }
+
+    function computeStudentPeriodStats(el, codes, clsFilter) {
+      if (clsFilter && el.idNiveau !== clsFilter) return null;
+      const monthly = getStudentMonthlyFee(el);
+      const expected = monthly * codes.length;
+      const paid = state.paiements
+        .filter((p) => p.matricule === el.matricule && codes.includes(p.moisCode))
+        .reduce((s, p) => s + Number(p.aPayez || 0), 0);
+      const unpaid = Math.max(0, expected - paid);
+      return { expected, paid, unpaid };
     }
 
     function renderStatistiques() {
-      const clsSel = document.getElementById("stat-filter-classe");
-      if (clsSel) {
-        const prev = clsSel.value;
-        const classes = [...state.classesFrais].sort((a, b) => compareIdAsc(a.code || a.id, b.code || b.id));
-        clsSel.innerHTML = `<option value="">Toutes</option>` + classes.map((c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code)}</option>`).join("");
-        if (prev) clsSel.value = prev;
-      }
+      const clsSel = document.getElementById("stats-classe-select");
+      if (!clsSel) return;
 
-      const clsFilter = clsSel?.value || "";
-      const { label: periodLabel, codes: activeCodes } = getActiveStatMonths();
-      const badge = document.getElementById("stat-period-badge");
-      if (badge) badge.textContent = `${periodLabel}${clsFilter ? " — Classe : " + clsFilter : " — Toutes les classes"}`;
+      const prevCls = clsSel.value;
+      const classes = [...new Set([
+        ...state.classesFrais.map((c) => c.code),
+        ...state.eleves.map((e) => e.idNiveau).filter(Boolean)
+      ])].sort((a, b) => compareIdAsc(a, b));
+      clsSel.innerHTML = `<option value="">Toutes les classes</option>` +
+        classes.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (prevCls && classes.includes(prevCls)) clsSel.value = prevCls;
 
+      const clsFilter = clsSel.value || "";
+      const codes = getActivePeriodMonthCodes();
       const students = state.eleves.filter((e) => !clsFilter || e.idNiveau === clsFilter);
-      const filles = students.filter((e) => e.sexe === "F").length;
-      const garcons = students.filter((e) => e.sexe === "M").length;
 
-      const pays = state.paiements.filter((p) => activeCodes.includes(p.moisCode) && (!clsFilter || p.classe === clsFilter));
-      const sumPay = pays.reduce((s, p) => s + Number(p.aPayez || 0), 0);
-
-      const otherEntrees = state.entrees.filter((x) => {
-        if (x.autoPaiement) return false;
-        const mCode = LONG_TO_CODE[x.mois] || String(x.mois || "").toUpperCase().slice(0, 3);
-        return activeCodes.some((c) => c === mCode || c.startsWith(mCode));
+      let totalExpected = 0, totalPaid = 0, totalUnpaid = 0, lateCount = 0;
+      students.forEach((el) => {
+        const st = computeStudentPeriodStats(el, codes, clsFilter);
+        if (!st) return;
+        totalExpected += st.expected;
+        totalPaid += st.paid;
+        totalUnpaid += st.unpaid;
+        if (st.unpaid > 0) lateCount += 1;
       });
-      const sumOtherEnt = clsFilter ? 0 : otherEntrees.reduce((s, x) => s + Number(x.montant || 0), 0);
-      const recettes = sumPay + sumOtherEnt;
 
-      const sorties = state.sorties.filter((x) => {
-        const mCode = LONG_TO_CODE[x.mois] || String(x.mois || "").toUpperCase().slice(0, 3);
-        return activeCodes.some((c) => c === mCode || c.startsWith(mCode));
-      });
-      const depenses = clsFilter ? 0 : sorties.reduce((s, x) => s + Number(x.montant || 0), 0);
+      const { sommeEntrees, sommeSorties, soldeCaisse } = getCaisseTotals();
+      const tauxRec = totalExpected > 0 ? Math.min(100, Math.round((totalPaid / totalExpected) * 100)) : 0;
 
-      const totalAttendu = students.reduce((s, e) => s + computeStudentResteAuJour(e).dueAuJour, 0);
-      const totalPayeAll = state.paiements
-        .filter((p) => !clsFilter || p.classe === clsFilter)
-        .reduce((s, p) => s + Number(p.aPayez || 0), 0);
-      const taux = totalAttendu > 0 ? Math.min(100, Math.round((totalPayeAll / totalAttendu) * 100)) : 0;
-      const impayes = students.filter((e) => computeStudentResteAuJour(e).reste > 0).length;
+      document.getElementById("st-total-paye").textContent = `${totalPaid.toLocaleString("fr-FR")} FCFA`;
+      document.getElementById("st-sub-paye").textContent = `${state.paiements.filter((p) => codes.includes(p.moisCode)).length} règlement(s)`;
+      document.getElementById("st-total-impaye").textContent = `${totalUnpaid.toLocaleString("fr-FR")} FCFA`;
+      document.getElementById("st-sub-impaye").textContent = `${lateCount} élève(s) en retard`;
+      document.getElementById("st-total-entrees").textContent = `${sommeEntrees.toLocaleString("fr-FR")} FCFA`;
+      document.getElementById("st-sub-sorties").textContent = `Sorties : ${sommeSorties.toLocaleString("fr-FR")} FCFA`;
+      document.getElementById("st-solde-net").textContent = `${soldeCaisse.toLocaleString("fr-FR")} FCFA`;
+      document.getElementById("st-taux-rec").textContent = `Taux : ${tauxRec}%`;
 
-      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      setTxt("stat-kpi-eleves", students.length);
-      setTxt("stat-kpi-sexe", `${filles} F / ${garcons} G`);
-      setTxt("stat-kpi-recettes", recettes);
-      setTxt("stat-kpi-depenses", depenses);
-      setTxt("stat-kpi-solde", recettes - depenses);
-      setTxt("stat-kpi-taux", `${taux}%`);
-      setTxt("stat-kpi-impayes", impayes);
-
-      // Barres par classe
-      const clsBars = document.getElementById("stat-bars-classes");
-      if (clsBars) {
-        const classCodes = [...new Set([...state.classesFrais.map((c) => c.code), ...state.eleves.map((e) => e.idNiveau).filter(Boolean)])].sort((a, b) => compareIdAsc(a, b));
-        clsBars.innerHTML = classCodes.length
-          ? classCodes.map((code) => {
-              const clsStudents = state.eleves.filter((e) => e.idNiveau === code);
-              const att = clsStudents.reduce((s, e) => s + computeStudentResteAuJour(e).dueAuJour, 0);
-              const pay = state.paiements.filter((p) => p.classe === code).reduce((s, p) => s + Number(p.aPayez || 0), 0);
-              const pct = att > 0 ? Math.min(100, Math.round((pay / att) * 100)) : 0;
-              return `<div class="stat-bar-row"><span>${escapeHtml(code)}</span><div class="stat-bar-track"><div class="stat-bar-fill green" style="width:${pct}%"></div></div><span>${pct}% (${clsStudents.length})</span></div>`;
-            }).join("")
-          : `<div style="color:#64748b; font-size:12px;">Aucune classe.</div>`;
+      const badge = document.getElementById("st-period-badge");
+      if (badge) {
+        badge.textContent = statsGranularity === "mois"
+          ? `Mois (${codes[0]})`
+          : (statsGranularity === "trimestre" ? (document.getElementById("stats-trimestre-select")?.value || "T1") : "Année");
       }
 
-      // Barres des mentions (bulletins)
-      const mentionBars = document.getElementById("stat-bars-mentions");
-      if (mentionBars) {
-        const gran = document.getElementById("stat-granularity")?.value || "annee";
-        const val = document.getElementById("stat-period-value")?.value || "";
-        const periodes = gran === "trimestre" ? [val] : ["Trimestre 1", "Trimestre 2", "Trimestre 3"];
-        const counts = { "Très Bien": 0, "Bien": 0, "Assez Bien": 0, "Passable": 0, "Insuffisant": 0 };
-        students.forEach((stu) => {
-          periodes.forEach((per) => {
-            const m = computeBulletinMetrics(stu, per);
-            if (m.totalCoef > 0 && m.mention in counts) counts[m.mention] += 1;
+      // Barres mensuelles Payé vs Impayé
+      const barsEl = document.getElementById("stats-monthly-bars");
+      if (barsEl) {
+        const monthlyRows = MONTHS.map((code, idx) => {
+          let exp = 0, paid = 0;
+          students.forEach((el) => {
+            const mFee = getStudentMonthlyFee(el);
+            exp += mFee;
+            paid += state.paiements
+              .filter((p) => p.matricule === el.matricule && p.moisCode === code)
+              .reduce((s, p) => s + Number(p.aPayez || 0), 0);
           });
+          return { code, label: LONG_MONTHS[idx], exp, paid, unp: Math.max(0, exp - paid) };
         });
-        const totalM = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
-        mentionBars.innerHTML = Object.entries(counts).map(([k, c]) => {
-          const pct = Math.round((c / totalM) * 100);
-          return `<div class="stat-bar-row"><span>${escapeHtml(k)}</span><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${pct}%"></div></div><span>${c} (${pct}%)</span></div>`;
+        const maxM = Math.max(1, ...monthlyRows.map((r) => r.exp));
+        barsEl.innerHTML = monthlyRows.map((r) => {
+          const pPct = Math.min(100, Math.round((r.paid / maxM) * 100));
+          const uPct = Math.min(100 - pPct, Math.round((r.unp / maxM) * 100));
+          return `
+            <div class="stats-bar-row">
+              <span>${escapeHtml(r.label)}</span>
+              <div class="stats-bar-track" title="Payé: ${r.paid} | Impayé: ${r.unp}">
+                <div class="stats-bar-paye" style="width:${pPct}%"></div>
+                <div class="stats-bar-impaye" style="width:${uPct}%"></div>
+              </div>
+              <span style="text-align:right;">${r.paid.toLocaleString("fr-FR")} / ${r.unp.toLocaleString("fr-FR")}</span>
+            </div>`;
         }).join("");
       }
 
-      // Tableau évolution mensuelle
-      const tbEvo = document.getElementById("tbody-stat-evolution");
-      if (tbEvo) {
-        tbEvo.innerHTML = MONTHS.map((mCode, idx) => {
-          const mPay = state.paiements.filter((p) => p.moisCode === mCode && (!clsFilter || p.classe === clsFilter)).reduce((s, p) => s + Number(p.aPayez || 0), 0);
-          const mEnt = clsFilter ? 0 : state.entrees.filter((x) => !x.autoPaiement && x.mois.toUpperCase().startsWith(mCode.slice(0, 3))).reduce((s, x) => s + Number(x.montant || 0), 0);
-          const mDep = clsFilter ? 0 : state.sorties.filter((x) => x.mois.toUpperCase().startsWith(mCode.slice(0, 3))).reduce((s, x) => s + Number(x.montant || 0), 0);
-          const isActive = activeCodes.includes(mCode);
-          return `<tr style="${isActive ? "" : "opacity:0.45;"}">
-            <td><strong>${LONG_MONTHS[idx]}</strong></td>
-            <td>${mPay} FCFA</td>
-            <td>${mEnt} FCFA</td>
-            <td>${mDep} FCFA</td>
-            <td><strong>${mPay + mEnt - mDep} FCFA</strong></td>
-          </tr>`;
+      // Synthèse administrative
+      const adminBody = document.getElementById("tbody-stats-admin");
+      if (adminBody) {
+        const filles = students.filter((e) => e.sexe === "F").length;
+        const garcons = students.filter((e) => e.sexe === "M").length;
+        const inscrCount = state.inscriptions.filter((i) => !clsFilter || i.classe === clsFilter).length;
+        const adminRows = [
+          ["Effectif élèves", `${students.length} (F: ${filles} / G: ${garcons})`],
+          ["Personnel enseignant", `${state.enseignants.length}`],
+          ["Matières affectées", `${state.matieres.filter((m) => !clsFilter || m.classe === clsFilter).length}`],
+          ["Inscriptions enregistrées", `${inscrCount}`],
+          ["Notes enregistrées", `${state.notesCount}`],
+          ["Élèves à jour / En retard", `${Math.max(0, students.length - lateCount)} / ${lateCount}`],
+          ["Solde caisse net", `${soldeCaisse.toLocaleString("fr-FR")} FCFA`]
+        ];
+        adminBody.innerHTML = adminRows.map(([k, v]) => `<tr><td><strong>${escapeHtml(k)}</strong></td><td>${escapeHtml(v)}</td></tr>`).join("");
+      }
+
+      // Trimestres
+      const trimBody = document.getElementById("tbody-stats-trimestres");
+      if (trimBody) {
+        trimBody.innerHTML = Object.entries(TRIMESTRES).map(([key, t]) => {
+          let exp = 0, paid = 0;
+          students.forEach((el) => {
+            const st = computeStudentPeriodStats(el, t.codes, clsFilter);
+            if (!st) return;
+            exp += st.expected;
+            paid += st.paid;
+          });
+          const unp = Math.max(0, exp - paid);
+          const rate = exp > 0 ? Math.round((paid / exp) * 100) : 0;
+          return `
+            <tr>
+              <td><strong>${escapeHtml(t.label)}</strong></td>
+              <td>${escapeHtml(t.monthsLabel)}</td>
+              <td>${exp.toLocaleString("fr-FR")} FCFA</td>
+              <td style="color:#15803d; font-weight:800;">${paid.toLocaleString("fr-FR")} FCFA</td>
+              <td class="${unp > 0 ? "reste-positive" : "reste-zero"}">${unp.toLocaleString("fr-FR")} FCFA</td>
+              <td><strong>${rate}%</strong></td>
+            </tr>`;
         }).join("");
       }
+
+      // Par classe
+      const clsBody = document.getElementById("tbody-stats-classes");
+      if (clsBody) {
+        const targetClasses = clsFilter ? [clsFilter] : classes;
+        clsBody.innerHTML = targetClasses.length ? targetClasses.map((code) => {
+          const grp = state.eleves.filter((e) => e.idNiveau === code);
+          let exp = 0, paid = 0, unp = 0, late = 0;
+          grp.forEach((el) => {
+            const st = computeStudentPeriodStats(el, codes, code);
+            if (!st) return;
+            exp += st.expected;
+            paid += st.paid;
+            unp += st.unpaid;
+            if (st.unpaid > 0) late += 1;
+          });
+          const ok = Math.max(0, grp.length - late);
+          const rate = exp > 0 ? Math.round((paid / exp) * 100) : 0;
+          return `
+            <tr>
+              <td><strong>${escapeHtml(code)}</strong></td>
+              <td>${grp.length}</td>
+              <td style="color:#15803d; font-weight:800;">${ok}</td>
+              <td style="color:#b91c1c; font-weight:800;">${late}</td>
+              <td>${exp.toLocaleString("fr-FR")} FCFA</td>
+              <td style="color:#15803d; font-weight:800;">${paid.toLocaleString("fr-FR")} FCFA</td>
+              <td class="${unp > 0 ? "reste-positive" : "reste-zero"}">${unp.toLocaleString("fr-FR")} FCFA</td>
+              <td><strong>${rate}%</strong></td>
+            </tr>`;
+        }).join("") : `<tr><td colspan="8" style="text-align:center; color:#64748b;">Aucune classe enregistrée.</td></tr>`;
+      }
+    }
+
+    function exportStatistiquesCsv() {
+      const clsFilter = document.getElementById("stats-classe-select")?.value || "";
+      const codes = getActivePeriodMonthCodes();
+      const classes = [...new Set([
+        ...state.classesFrais.map((c) => c.code),
+        ...state.eleves.map((e) => e.idNiveau).filter(Boolean)
+      ])].sort((a, b) => compareIdAsc(a, b));
+      const targetClasses = clsFilter ? [clsFilter] : classes;
+
+      const lines = [["Classe", "Effectif", "A_jour", "En_retard", "Attendu_FCFA", "Paye_FCFA", "Impaye_FCFA", "Taux_pct"].join(";")];
+      targetClasses.forEach((code) => {
+        const grp = state.eleves.filter((e) => e.idNiveau === code);
+        let exp = 0, paid = 0, unp = 0, late = 0;
+        grp.forEach((el) => {
+          const st = computeStudentPeriodStats(el, codes, code);
+          exp += st.expected; paid += st.paid; unp += st.unpaid;
+          if (st.unpaid > 0) late += 1;
+        });
+        const rate = exp > 0 ? Math.round((paid / exp) * 100) : 0;
+        lines.push([code, grp.length, Math.max(0, grp.length - late), late, exp, paid, unp, rate].join(";"));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `DIGI_SCHOOL_stats_${statsGranularity}.csv`;
+      a.click();
     }
 
     function printStatistiquesReport() {
-      const { label: periodLabel, codes: activeCodes } = getActiveStatMonths();
-      const clsFilter = document.getElementById("stat-filter-classe")?.value || "";
-      const rows = MONTHS.filter((c) => activeCodes.includes(c)).map((mCode) => {
-        const longName = LONG_MONTHS[MONTHS.indexOf(mCode)];
-        const mPay = state.paiements.filter((p) => p.moisCode === mCode && (!clsFilter || p.classe === clsFilter)).reduce((s, p) => s + Number(p.aPayez || 0), 0);
-        const mEnt = clsFilter ? 0 : state.entrees.filter((x) => !x.autoPaiement && x.mois.toUpperCase().startsWith(mCode.slice(0, 3))).reduce((s, x) => s + Number(x.montant || 0), 0);
-        const mDep = clsFilter ? 0 : state.sorties.filter((x) => x.mois.toUpperCase().startsWith(mCode.slice(0, 3))).reduce((s, x) => s + Number(x.montant || 0), 0);
-        return [longName, `${mPay} FCFA`, `${mEnt} FCFA`, `${mDep} FCFA`, `${mPay + mEnt - mDep} FCFA`];
+      const clsFilter = document.getElementById("stats-classe-select")?.value || "";
+      const codes = getActivePeriodMonthCodes();
+      const classes = [...new Set([
+        ...state.classesFrais.map((c) => c.code),
+        ...state.eleves.map((e) => e.idNiveau).filter(Boolean)
+      ])].sort((a, b) => compareIdAsc(a, b));
+      const targetClasses = clsFilter ? [clsFilter] : classes;
+
+      let gExp = 0, gPaid = 0, gUnp = 0;
+      const rows = targetClasses.map((code) => {
+        const grp = state.eleves.filter((e) => e.idNiveau === code);
+        let exp = 0, paid = 0, unp = 0, late = 0;
+        grp.forEach((el) => {
+          const st = computeStudentPeriodStats(el, codes, code);
+          exp += st.expected; paid += st.paid; unp += st.unpaid;
+          if (st.unpaid > 0) late += 1;
+        });
+        gExp += exp; gPaid += paid; gUnp += unp;
+        const rate = exp > 0 ? Math.round((paid / exp) * 100) : 0;
+        return [code, grp.length, `${grp.length - late} / ${late}`, `${exp} FCFA`, `${paid} FCFA`, `${unp} FCFA`, `${rate}%`];
       });
+      const { sommeEntrees, sommeSorties, soldeCaisse } = getCaisseTotals();
       printReport({
-        title: `Rapport Statistique — ${periodLabel}`,
-        subtitle: clsFilter ? `Classe : ${clsFilter}` : "Toutes les classes",
-        headers: ["Mois", "Paiements scolarité", "Autres entrées", "Dépenses / Sorties", "Solde net"],
-        rows
+        title: `Rapport Statistique Comptable & Administratif (${statsGranularity.toUpperCase()})`,
+        subtitle: `Périmètre : ${codes.join(", ")}${clsFilter ? " — Classe : " + clsFilter : " — Toutes classes"}`,
+        headers: ["Classe", "Effectif", "À jour / Retard", "Attendu", "Payé", "Impayé", "Taux"],
+        rows,
+        summary: [
+          { label: "Attendu", value: `${gExp} FCFA` },
+          { label: "Payé", value: `${gPaid} FCFA` },
+          { label: "Impayé", value: `${gUnp} FCFA` },
+          { label: "Entrées", value: `${sommeEntrees} FCFA` },
+          { label: "Sorties", value: `${sommeSorties} FCFA` },
+          { label: "Solde Net", value: `${soldeCaisse} FCFA` }
+        ]
       });
     }
 
-    function oldSaveStateUnused() {
+
+
+    function saveState() {
       sortAllStateByIdAsc();
       recalculateNotesCount();
       const serialized = JSON.stringify(state);
@@ -2919,43 +2780,16 @@
       return LONG_MONTHS.map((m) => `<option value="${escapeHtml(m)}" ${m === selectedValue ? "selected" : ""}>${escapeHtml(m)}</option>`).join("");
     }
 
-    function getPaidOnMonth(matricule, monthCode) {
-      const cleanMat = String(matricule || "").trim().toLowerCase();
-      if (!cleanMat) return 0;
-      return state.paiements
-        .filter((p) => String(p.matricule || "").trim().toLowerCase() === cleanMat && p.moisCode === monthCode)
-        .reduce((sum, p) => sum + Number(p.aPayez || 0), 0);
-    }
-
-    function findFirstUnpaidMonth(matricule, monthlyFee) {
-      const fee = Math.max(0, Number(monthlyFee || 0));
-      if (fee <= 0) return LONG_MONTHS[0];
-      for (const mLong of LONG_MONTHS) {
-        const mCode = LONG_TO_CODE[mLong];
-        if (getPaidOnMonth(matricule, mCode) < fee) {
-          return mLong;
-        }
-      }
-      return LONG_MONTHS[LONG_MONTHS.length - 1];
-    }
-
     function computeCappedMonthlyAllocations(matricule, startMonthLong, monthlyFee, amountToPay) {
       const fee = Math.max(0, Number(monthlyFee || 0));
       let remaining = Math.max(0, Number(amountToPay || 0));
       const startIdx = Math.max(0, LONG_MONTHS.indexOf(startMonthLong));
       const allocations = [];
-      const cleanMat = String(matricule || "").trim().toLowerCase();
 
       if (fee <= 0) {
         if (remaining > 0) {
           const mLong = LONG_MONTHS[startIdx] || "Décembre";
-          allocations.push({
-            mois: mLong,
-            moisCode: LONG_TO_CODE[mLong] || "DEC",
-            amount: remaining,
-            alreadyPaid: 0,
-            monthRemaining: 0
-          });
+          allocations.push({ mois: mLong, moisCode: LONG_TO_CODE[mLong] || "DEC", amount: remaining });
           remaining = 0;
         }
         return { allocations, unallocated: remaining };
@@ -2965,20 +2799,13 @@
         const mLong = LONG_MONTHS[i];
         const mCode = LONG_TO_CODE[mLong];
         const alreadyPaidOnMonth = state.paiements
-          .filter((p) => String(p.matricule || "").trim().toLowerCase() === cleanMat && p.moisCode === mCode)
+          .filter((p) => p.matricule === matricule && p.moisCode === mCode)
           .reduce((s, p) => s + Number(p.aPayez || 0), 0);
 
         const roomOnMonth = Math.max(0, fee - alreadyPaidOnMonth);
         const take = Math.min(roomOnMonth, remaining);
         if (take > 0) {
-          const newMonthTotal = alreadyPaidOnMonth + take;
-          allocations.push({
-            mois: mLong,
-            moisCode: mCode,
-            amount: take,
-            alreadyPaid: alreadyPaidOnMonth,
-            monthRemaining: Math.max(0, fee - newMonthTotal)
-          });
+          allocations.push({ mois: mLong, moisCode: mCode, amount: take });
           remaining -= take;
         }
       }
@@ -3009,21 +2836,45 @@
       };
     }
 
-    function getElapsedSchoolMonthsCount(refDate = new Date()) {
-      // Un mois scolaire n'est considéré comme impayé/échu qu'au 1er jour du mois suivant.
-      // Ex : Octobre devient impayé le 1er Novembre, Janvier devient impayé le 1er Février.
-      const m = refDate.getMonth(); // 0=Jan ... 9=Oct, 10=Nov, 11=Déc
-      if (m === 9) return 0; // Octobre en cours : 0 mois échu
-      if (m === 10) return 1; // Novembre : Octobre échu
-      if (m === 11) return 2; // Décembre : Oct-Nov échus
-      if (m === 0) return 3; // Janvier : Oct-Déc échus
-      if (m === 1) return 4; // Février : Janvier devient impayé le 1er Février
-      if (m === 2) return 5; // Mars : Oct-Fév échus
-      if (m === 3) return 6; // Avril : Oct-Mars échus
-      if (m === 4) return 7; // Mai : Oct-Avr échus
-      if (m === 5) return 8; // Juin : Oct-Mai échus
-      if (m === 6 || m === 7) return 9; // Juillet/Août : Oct-Juin (9 mois) échus
-      return 0; // Septembre : avant la rentrée
+    function getSchoolYearStartYear(academicYearStr = state.academicYear, refDate = new Date()) {
+      const match = String(academicYearStr || "").match(/(\d{4})/);
+      if (match) return Number(match[1]);
+      const d = refDate instanceof Date ? refDate : new Date(refDate);
+      return d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1;
+    }
+
+    function getMonthCalendarKey(monthIdx, academicYearStr = state.academicYear) {
+      // monthIdx: 0=OCT, 1=NOV, 2=DEC, 3=JAN, 4=FEV, 5=MARS, 6=AVRIL, 7=MAI, 8=JUIN
+      const startYear = getSchoolYearStartYear(academicYearStr);
+      const calMonth = monthIdx <= 2 ? (monthIdx + 9) : (monthIdx - 3); // 0-indexed: OCT=9..DEC=11, JAN=0..JUIN=5
+      const year = monthIdx <= 2 ? startYear : (startYear + 1);
+      return year * 12 + calMonth;
+    }
+
+    function getElapsedSchoolMonthsCount(refDate = new Date(), billingDay = BILLING_START_DAY) {
+      const d = refDate instanceof Date ? refDate : new Date(refDate);
+      const currentKey = d.getFullYear() * 12 + d.getMonth();
+      let count = 0;
+      for (let i = 0; i < MONTHS.length; i++) {
+        const mKey = getMonthCalendarKey(i, state.academicYear);
+        // Dès qu'on passe au mois suivant (currentKey > mKey), le mois est échu / impayé si non réglé.
+        // Pour le mois courant lui-même, il devient exigible dès le jour >= billingDay (1er par défaut).
+        if (currentKey > mKey || (currentKey === mKey && d.getDate() >= billingDay)) {
+          count += 1;
+        }
+      }
+      return count;
+    }
+
+    function getMonthUnpaidStatus(monthCode, refDate = new Date()) {
+      const idx = MONTHS.indexOf(monthCode);
+      if (idx < 0) return { isDue: false, isOverdueRollover: false };
+      const d = refDate instanceof Date ? refDate : new Date(refDate);
+      const currentKey = d.getFullYear() * 12 + d.getMonth();
+      const mKey = getMonthCalendarKey(idx, state.academicYear);
+      const isOverdueRollover = currentKey > mKey;
+      const isDue = isOverdueRollover || (currentKey === mKey && d.getDate() >= BILLING_START_DAY);
+      return { isDue, isOverdueRollover };
     }
 
     function getClassConfig(code) {
@@ -3036,8 +2887,20 @@
       return Number(cfg?.fraisMensuel || 0);
     }
 
+    function getOverdueSchoolMonthsCount(refDate = new Date()) {
+      const d = refDate instanceof Date ? refDate : new Date(refDate);
+      const currentKey = d.getFullYear() * 12 + d.getMonth();
+      let count = 0;
+      for (let i = 0; i < MONTHS.length; i++) {
+        const mKey = getMonthCalendarKey(i, state.academicYear);
+        if (currentKey > mKey) count += 1;
+      }
+      return count;
+    }
+
     function computeStudentResteAuJour(el, refDate = new Date()) {
       const monthsElapsed = getElapsedSchoolMonthsCount(refDate);
+      const overdueMonthsCount = getOverdueSchoolMonthsCount(refDate);
       const monthly = getStudentMonthlyFee(el);
       const dueAuJour = monthsElapsed * monthly;
       const totalPaye = state.paiements
@@ -3045,26 +2908,40 @@
         .reduce((sum, p) => sum + Number(p.aPayez || 0), 0);
 
       const unpaidMonths = [];
+      const overdueMonths = [];
+      let totalImpayeEchus = 0;
+
       if (monthly > 0) {
-        for (let i = 0; i < monthsElapsed; i++) {
+        for (let i = 0; i < MONTHS.length; i++) {
           const mCode = MONTHS[i];
+          const st = getMonthUnpaidStatus(mCode, refDate);
+          if (!st.isOverdueRollover) continue;
           const paidM = state.paiements
             .filter((p) => p.matricule === el.matricule && p.moisCode === mCode)
             .reduce((s, p) => s + Number(p.aPayez || 0), 0);
           const dueM = Math.max(0, monthly - paidM);
           if (dueM > 0) {
-            unpaidMonths.push({ code: mCode, label: LONG_MONTHS[i], due: dueM });
+            const item = { code: mCode, label: LONG_MONTHS[i], due: dueM, overdue: true };
+            unpaidMonths.push(item);
+            overdueMonths.push(item);
+            totalImpayeEchus += dueM;
           }
         }
       }
 
+      const expectedOverdue = overdueMonthsCount * monthly;
+      const paidOverdue = Math.min(expectedOverdue, totalPaye);
+      const resteImpayes = Math.max(0, totalImpayeEchus, expectedOverdue - paidOverdue);
+
       return {
         monthsElapsed,
+        overdueMonthsCount,
         monthly,
         dueAuJour,
         totalPaye,
-        reste: Math.max(0, dueAuJour - totalPaye),
-        unpaidMonths
+        reste: resteImpayes,
+        unpaidMonths,
+        overdueMonths
       };
     }
 
@@ -3200,7 +3077,7 @@
 
       printReport({
         title: "Liste des Impayés par Classe",
-        subtitle: `Situation au ${now.toLocaleDateString("fr-FR")} (${getElapsedSchoolMonthsCount(now)} mois écoulés)${cls ? ` — Classe : ${cls}` : " — Toutes les classes"}`,
+        subtitle: `Impayés échus (hors mois en cours) au ${now.toLocaleDateString("fr-FR")} (${getOverdueSchoolMonthsCount(now)} mois échus)${cls ? ` — Classe : ${cls}` : " — Toutes les classes"}`,
         headers: ["Classe", "Matricule", "Nom & Prénom", "Mois impayés", "Dû au jour", "Total payé", "Reste impayé"],
         rows: unpaidStudents.map(({ el, info }) => [
           el.idNiveau || "-",
@@ -3410,13 +3287,6 @@
       document.querySelectorAll(".payment-control").forEach((el) => el.classList.toggle("readonly-locked", !perms.canPay));
       document.querySelectorAll("#form-paiement input, #form-paiement select, #form-paiement button").forEach((el) => { el.disabled = !perms.canPay; });
       document.querySelectorAll(".superadmin-only").forEach((el) => el.classList.toggle("readonly-locked", !perms.canDeleteAnything));
-      const usersNav = document.getElementById("nav-utilisateurs");
-      if (usersNav) usersNav.classList.toggle("hidden", !isSuperAdmin());
-      const lbPanel = document.getElementById("local-backups-panel");
-      if (lbPanel) lbPanel.classList.toggle("hidden", !isSuperAdmin());
-      if (!isSuperAdmin() && !document.getElementById("page-utilisateurs").classList.contains("hidden")) {
-        switchPage("accueil");
-      }
     }
 
     function openLockScreen() {
@@ -3481,7 +3351,6 @@
       item.addEventListener("click", () => {
         const page = item.dataset.page;
         if (page === "caisse" && !getRolePermissions().canAccessCaisse) return;
-        if (page === "utilisateurs" && !isSuperAdmin()) { openSimpleModal("Accès refusé", "Seul le Super Admin a accès à la gestion des utilisateurs et mots de passe."); return; }
         switchPage(page);
       });
     });
@@ -3714,13 +3583,14 @@
       const elvFilter = document.getElementById("filter-eleve-classe");
       const scolFilter = document.getElementById("scol-filter-classe");
       const bulClassFilter = document.getElementById("bul-filter-classe");
+      const pmClassFilter = document.getElementById("pm-classe-filter");
 
       if (inscSelect) {
         const prev = inscSelect.value;
         inscSelect.innerHTML = `<option value="">-- Classe --</option>` + classes.map((c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code)} — ${escapeHtml(c.libelle)}</option>`).join("");
         if (prev) inscSelect.value = prev;
       }
-      [matSelect, matFilter, elvFilter, scolFilter, bulClassFilter].forEach((sel, idx) => {
+      [matSelect, matFilter, elvFilter, scolFilter, bulClassFilter, pmClassFilter].forEach((sel, idx) => {
         if (!sel) return;
         const prev = sel.value;
         sel.innerHTML = (idx === 0 ? `<option value="">-- Classe --</option>` : `<option value="">Toutes</option>`) +
@@ -3841,18 +3711,16 @@
       state.selectedEleveId = id;
       const el = state.eleves.find((e) => e.id === id);
       if (el) {
-        const fee = getStudentMonthlyFee(el);
         document.getElementById("pay-matricule").value = el.matricule;
         document.getElementById("pay-nom").value = el.nom;
         document.getElementById("pay-prenom").value = el.prenom;
         document.getElementById("pay-classe").value = el.idNiveau;
-        document.getElementById("pay-devait").value = fee;
-        const moisSel = document.getElementById("pay-mois");
-        if (moisSel) moisSel.value = findFirstUnpaidMonth(el.matricule, fee);
+        document.getElementById("pay-devait").value = getStudentMonthlyFee(el);
         updatePaymentAllocationPreview();
       }
       renderEleves();
       renderScolarite();
+      renderPaiementsParMois();
     }
 
     function renderEleves() {
@@ -3888,7 +3756,6 @@
         <div class="form-row"><label>TITRE</label><input id="ens-titre" value="${escapeHtml(existing?.titre || "")}" /></div>
         <div class="form-row"><label>ADRESSE</label><input id="ens-adr" value="${escapeHtml(existing?.adresse || "")}" /></div>
         <div class="form-row"><label>tel</label><input id="ens-tel" value="${escapeHtml(existing?.tel || "")}" /></div>
-        <div class="form-row"><label>TAUX HORAIRE (FCFA/H)</label><input id="ens-taux" type="number" min="0" value="${Number(existing?.tauxHoraire || 0)}" /></div>
       `, [
         { label: "Annuler", onClick: closeModal },
         {
@@ -3902,8 +3769,7 @@
               sexe: document.getElementById("ens-sexe").value,
               titre: document.getElementById("ens-titre").value.trim(),
               adresse: document.getElementById("ens-adr").value.trim(),
-              tel: document.getElementById("ens-tel").value.trim(),
-              tauxHoraire: Number(document.getElementById("ens-taux")?.value || 0)
+              tel: document.getElementById("ens-tel").value.trim()
             };
             if (!rec.nom) return;
             if (isEdit) state.enseignants = state.enseignants.map((x) => (x.id === existing.id ? rec : x));
@@ -3943,7 +3809,7 @@
       tbody.innerHTML = sorted.map((x) => `
         <tr class="${x.id === state.selectedEnseignantId ? "selected-row" : ""}" onclick="state.selectedEnseignantId='${x.id}'; renderEnseignants();">
           <td>${escapeHtml(x.code)}</td><td>${escapeHtml(x.nom)}</td><td>${escapeHtml(x.prenom)}</td><td>${escapeHtml(x.sexe)}</td>
-          <td>${escapeHtml(x.titre)}</td><td>${escapeHtml(x.adresse)}</td><td>${escapeHtml(x.tel)}</td><td><strong>${Number(x.tauxHoraire || 0)}</strong> FCFA/h</td>
+          <td>${escapeHtml(x.titre)}</td><td>${escapeHtml(x.adresse)}</td><td>${escapeHtml(x.tel)}</td>
         </tr>
       `).join("");
     }
@@ -4461,21 +4327,12 @@
       const { allocations, unallocated } = computeCappedMonthlyAllocations(matricule, startMonth, monthlyFee, apayer);
       if (resteInput) resteInput.value = unallocated.toFixed(2);
       if (previewEl) {
-        if (!matricule) {
-          previewEl.textContent = `Mensualité : ${monthlyFee} FCFA/mois. Sélectionne un élève pour cibler le premier mois non soldé.`;
-        } else if (apayer <= 0) {
-          const alreadyOnStart = getPaidOnMonth(matricule, LONG_TO_CODE[startMonth]);
-          const roomOnStart = Math.max(0, monthlyFee - alreadyOnStart);
-          previewEl.textContent = `Mois sélectionné : ${startMonth} — déjà payé : ${alreadyOnStart} FCFA | reste sur ce mois : ${roomOnStart} FCFA (plafond : ${monthlyFee} FCFA).`;
-        } else {
-          const details = allocations.map((a) =>
-            `${a.moisCode}: +${a.amount} FCFA (cumul mois: ${a.alreadyPaid + a.amount}/${monthlyFee}, reste: ${a.monthRemaining} FCFA)`
-          ).join(" • ");
-          previewEl.textContent = `Répartition : ${details || "Aucune"}${unallocated > 0 ? ` | Excédent : ${unallocated} FCFA` : ""}`;
-        }
+        previewEl.textContent = apayer <= 0
+          ? `Mensualité : ${monthlyFee} FCFA/mois. Aucun mois ne dépassera ce plafond.`
+          : `Répartition : ${allocations.map((a) => `${a.moisCode}: ${a.amount} FCFA`).join(" • ") || "Aucune"}${unallocated > 0 ? ` | Excédent : ${unallocated} FCFA` : ""}`;
       }
       const btn = document.getElementById("btn-valider-paiement");
-      if (btn) btn.classList.toggle("ready", getRolePermissions().canPay && apayer > 0 && Boolean(matricule) && allocations.length > 0);
+      if (btn) btn.classList.toggle("ready", getRolePermissions().canPay && apayer > 0 && Boolean(matricule));
     }
 
     function focusPaymentForm() {
@@ -4503,21 +4360,15 @@
             const mois = document.getElementById("ed-pay-mois").value;
             const devaitPayez = Number(document.getElementById("ed-pay-dev").value || 0);
             const aPayez = Number(document.getElementById("ed-pay-amt").value || 0);
-            const matricule = document.getElementById("ed-pay-mat").value.trim();
-            const moisCode = LONG_TO_CODE[mois] || p.moisCode;
-            const totalOnMonth = state.paiements
-              .filter((x) => x.id !== p.id && x.matricule === matricule && x.moisCode === moisCode)
-              .reduce((s, x) => s + Number(x.aPayez || 0), 0) + aPayez;
-
             const updatedRec = {
               ...p,
-              matricule,
+              matricule: document.getElementById("ed-pay-mat").value.trim(),
               datePaiement: document.getElementById("ed-pay-date").value,
               mois,
-              moisCode,
+              moisCode: LONG_TO_CODE[mois] || p.moisCode,
               devaitPayez,
               aPayez,
-              reste: devaitPayez > 0 ? Math.max(0, devaitPayez - totalOnMonth) : 0
+              reste: devaitPayez > 0 ? Math.max(0, devaitPayez - aPayez) : 0
             };
             state.paiements = state.paiements.map((x) => (x.id === p.id ? updatedRec : x));
             upsertEntreeFromPaiement(updatedRec, "Scolarité mensuelle");
@@ -4563,35 +4414,16 @@
           aPayez: alloc.amount,
           mois: alloc.mois,
           moisCode: alloc.moisCode,
-          reste: monthlyFee > 0 ? alloc.monthRemaining : 0
+          reste: monthlyFee > 0 ? Math.max(0, monthlyFee - alloc.amount) : 0
         };
         state.paiements.push(rec);
         upsertEntreeFromPaiement(rec, "Scolarité mensuelle");
         lastRec = rec;
       });
       state.lastPaiement = lastRec;
-      lastIndividualPaymentReceipt = {
-        receiptNo: "REC-" + Date.now(),
-        date: dateStr,
-        student: `${lastRec.nom || ""} ${lastRec.prenom || ""}`.trim(),
-        matricule: lastRec.matricule,
-        classe: lastRec.classe,
-        famille: state.eleves.find((el) => el.matricule === matricule)?.famille || "-",
-        responsable: state.eleves.find((el) => el.matricule === matricule)?.tuteur || "-",
-        telephone: state.eleves.find((el) => el.matricule === matricule)?.numTuteur || "-",
-        monthlyFee,
-        allocations: allocations.map((a) => ({ month: a.mois, amount: Number(a.amount || 0), paidBefore: Number(a.alreadyPaid || 0), balance: Number(a.monthRemaining || 0) })),
-        total: allocations.reduce((sum, a) => sum + Number(a.amount || 0), 0),
-        operator: state.activeUser?.name || state.activeUser?.nom || "Caissier"
-      };
-      state.lastIndividualPaymentReceipts = state.lastIndividualPaymentReceipts || {};
-      state.lastIndividualPaymentReceipts[matricule] = structuredClone(lastIndividualPaymentReceipt);
       document.getElementById("pay-apayer").value = 0;
-      document.getElementById("pay-mois").value = findFirstUnpaidMonth(matricule, monthlyFee);
       updatePaymentAllocationPreview();
       saveState();
-      // Impression automatique du reçu de l'élève encaissé.
-      printThermal80mmPayment();
     }
 
     function confirmDeleteSinglePayment(paymentId, event) {
@@ -4617,7 +4449,10 @@
       const tbody = document.getElementById("tbody-scolarite");
       if (!tbody) return;
       const now = new Date();
-      document.getElementById("scol-due-date-info").textContent = `📅 ${now.toLocaleDateString("fr-FR")} (${getElapsedSchoolMonthsCount(now)} mois échu(s))`;
+      const elapsedM = getElapsedSchoolMonthsCount(now);
+      const currentMonthIdx = elapsedM > 0 ? elapsedM - 1 : 0;
+      const currentMonthLabel = LONG_MONTHS[currentMonthIdx] || "Octobre";
+      const overdueCount = getOverdueSchoolMonthsCount(now); document.getElementById("scol-due-date-info").textContent = `📅 ${now.toLocaleDateString("fr-FR")} • Reste = impayés échus uniquement (${overdueCount} mois hors mois en cours)`;
       const nomQ = (document.getElementById("scol-search-nom")?.value || "").toLowerCase();
       const cls = document.getElementById("scol-filter-classe")?.value ?? "";
       const canSuper = isSuperAdmin();
@@ -4626,8 +4461,21 @@
         .filter((el) => (el.nom + " " + el.prenom + " " + el.matricule).toLowerCase().includes(nomQ) && (!cls || el.idNiveau === cls))
         .sort((a, b) => compareIdAsc(a.matricule || a.id, b.matricule || b.id));
       tbody.innerHTML = filtered.map((el) => {
+        const monthlyFee = getStudentMonthlyFee(el);
         const cells = MONTHS.map((m) => {
           const sum = state.paiements.filter((p) => p.matricule === el.matricule && p.moisCode === m).reduce((a, p) => a + p.aPayez, 0);
+          const st = getMonthUnpaidStatus(m, now);
+          const dueM = monthlyFee > 0 ? Math.max(0, monthlyFee - sum) : 0;
+          if (monthlyFee > 0 && dueM === 0) {
+            return `<td style="background:#f0fdf4; color:#15803d; font-weight:700;">${sum}</td>`;
+          }
+          if (st.isOverdueRollover && dueM > 0) {
+            const label = sum > 0 ? `${sum} (imp. ${dueM})` : `IMPAYÉ (${dueM})`;
+            return `<td style="background:#fef2f2; color:#b91c1c; font-weight:800;" title="Mois échu / reporté impayé">${label}</td>`;
+          }
+          if (st.isDue && dueM > 0) {
+            return `<td style="background:#fffbeb; color:#b45309; font-weight:700;" title="Mois en cours exigible">${sum > 0 ? sum : "Dû"}</td>`;
+          }
           return `<td>${sum > 0 ? sum : ""}</td>`;
         }).join("");
         const info = computeStudentResteAuJour(el, now);
@@ -4645,7 +4493,7 @@
           <tr class="${el.id === state.selectedEleveId ? "selected-row" : ""}" onclick="selectEleve('${el.id}')">
             <td>${escapeHtml(el.matricule)}</td><td>${escapeHtml(el.famille)}</td><td>${escapeHtml(el.nom)}</td><td>${escapeHtml(el.prenom)}</td><td>${escapeHtml(el.idNiveau)}</td>
             ${cells}
-            <td class="${info.reste > 0 ? "reste-positive" : "reste-zero"}">${info.reste} FCFA</td>
+            <td class="${info.reste > 0 ? "reste-positive" : "reste-zero"}" title="${escapeHtml(info.unpaidMonths.length ? "Impayé dès le début du mois : " + info.unpaidMonths.map(u => u.code + " (" + u.due + ")").join(", ") : "À jour")}">${info.reste} FCFA${info.reste > 0 ? ` <span style="font-size:10px;">(${info.unpaidMonths.map(u => u.code).join(",")})</span>` : ""}</td>
             <td>${pays || ""}</td>
           </tr>`;
       }).join("");
@@ -4653,102 +4501,41 @@
 
     function openFamillesPage() { switchPage("familles"); }
 
-    function getStudentMonthRemaining(student, monthCode) {
-      const monthly = Math.max(0, Number(getStudentMonthlyFee(student) || 0));
-      const paid = getPaidOnMonth(student.matricule, monthCode);
-      if (monthly <= 0) return { monthly: 0, paid, remaining: 0 };
-      return {
-        monthly,
-        paid,
-        remaining: Math.max(0, monthly - paid)
-      };
-    }
-
     function renderFamilleMembers() {
       const sel = document.getElementById("fam-select");
-      const moisSel = document.getElementById("fam-mois");
       const tbody = document.getElementById("tbody-famille-membres");
       if (!sel || !tbody) return;
+      const familles = [...new Set(state.eleves.map((e) => (e.famille || "").trim()).filter(Boolean))].sort((a, b) => compareIdAsc(a, b));
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">-- Famille --</option>` + familles.map((f) => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
+      if (prev && familles.includes(prev)) sel.value = prev;
+      else if (familles.length) sel.value = familles[0];
 
-      const familles = [...new Set(state.eleves.map((e) => (e.famille || "").trim()).filter(Boolean))]
-        .sort((a, b) => compareIdAsc(a, b));
-      const prevFam = sel.value;
-      sel.innerHTML = `<option value="">-- Famille --</option>` +
-        familles.map((f) => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
-
-      if (prevFam && familles.includes(prevFam)) {
-        sel.value = prevFam;
-      } else if (familles.length) {
-        sel.value = familles[0];
-      }
-
-      const rawMembers = state.eleves
+      const members = state.eleves
         .filter((e) => (e.famille || "").trim().toLowerCase() === (sel.value || "").trim().toLowerCase())
-        .sort((a, b) => compareIdAsc(a.matricule || a.id, b.matricule || b.id));
+        .sort((a, b) => compareIdAsc(a.matricule || a.id, b.matricule || b.id))
+        .map((e) => ({ ...e, devait: getStudentMonthlyFee(e), aPayer: 0 }));
 
-      const chosenMonthLong = moisSel?.value || "Décembre";
-      const chosenMonthCode = LONG_TO_CODE[chosenMonthLong] || "DEC";
-
-      let activeMonthLong = chosenMonthLong;
-      let activeMonthCode = chosenMonthCode;
-      if (rawMembers.length > 0) {
-        const allChosenPaid = rawMembers.every((m) => getStudentMonthRemaining(m, chosenMonthCode).remaining <= 0);
-        if (allChosenPaid) {
-          const firstUnpaidLong = findFirstUnpaidMonth(rawMembers[0].matricule, getStudentMonthlyFee(rawMembers[0]));
-          if (firstUnpaidLong && LONG_TO_CODE[firstUnpaidLong]) {
-            activeMonthLong = firstUnpaidLong;
-            activeMonthCode = LONG_TO_CODE[firstUnpaidLong];
-            if (moisSel) moisSel.value = activeMonthLong;
-          }
-        }
-      }
-
-      currentFamilleAllocations = rawMembers.map((e) => {
-        const st = getStudentMonthRemaining(e, activeMonthCode);
-        return {
-          ...e,
-          mois: activeMonthLong,
-          moisCode: activeMonthCode,
-          mensualite: st.monthly,
-          dejaPaye: st.paid,
-          devait: st.remaining,
-          aPayer: 0
-        };
-      });
-
-      const totalSoldeFamille = currentFamilleAllocations.reduce((s, m) => s + Number(m.devait || 0), 0);
-      document.getElementById("fam-devait").value = totalSoldeFamille;
+      document.getElementById("fam-devait").value = members.reduce((s, m) => s + m.devait, 0);
+      currentFamilleAllocations = members;
       distributeFamillePayment();
     }
 
     function distributeFamillePayment() {
       const tbody = document.getElementById("tbody-famille-membres");
       if (!tbody) return;
-
       let pool = Math.max(0, Number(document.getElementById("fam-apayer")?.value || 0));
-      const totalSoldeRestant = Number(document.getElementById("fam-devait")?.value || 0);
-
+      const totalDevait = Number(document.getElementById("fam-devait")?.value || 0);
       currentFamilleAllocations.forEach((m) => {
-        const cap = Math.max(0, Number(m.devait || 0));
+        const cap = m.devait > 0 ? m.devait : pool;
         const take = Math.min(cap, pool);
         m.aPayer = take;
         pool = Math.max(0, pool - take);
       });
-
-      const totalPayeMaintenant = currentFamilleAllocations.reduce((s, m) => s + Number(m.aPayer || 0), 0);
-      document.getElementById("fam-reste").value = Math.max(0, totalSoldeRestant - totalPayeMaintenant);
-
+      const totalPaye = currentFamilleAllocations.reduce((s, m) => s + m.aPayer, 0);
+      document.getElementById("fam-reste").value = Math.max(0, totalDevait - totalPaye);
       tbody.innerHTML = currentFamilleAllocations.map((m) => `
-        <tr>
-          <td>${escapeHtml(m.matricule)}</td>
-          <td>${escapeHtml(m.nom)}</td>
-          <td>${escapeHtml(m.prenom)}</td>
-          <td>${escapeHtml(m.idNiveau)}</td>
-          <td>
-            <strong>${m.aPayer}</strong>
-            <span style="font-size:10px; color:#475569;">(Reste dû: ${m.devait} / Payé: ${m.dejaPaye})</span>
-          </td>
-        </tr>
+        <tr><td>${escapeHtml(m.matricule)}</td><td>${escapeHtml(m.nom)}</td><td>${escapeHtml(m.prenom)}</td><td>${escapeHtml(m.idNiveau)}</td><td>${m.aPayer}</td></tr>
       `).join("");
     }
 
@@ -4757,62 +4544,19 @@
       const moisLong = document.getElementById("fam-mois").value;
       const moisCode = LONG_TO_CODE[moisLong] || "DEC";
       const today = new Date().toISOString().slice(0, 10);
-
-      const toSave = currentFamilleAllocations.filter((m) => Number(m.aPayer || 0) > 0);
-      if (!toSave.length) return;
-
-      toSave.forEach((m, i) => {
-        const newMonthTotalPaid = Number(m.dejaPaye || 0) + Number(m.aPayer || 0);
-        const monthResteAfter = m.mensualite > 0 ? Math.max(0, Number(m.mensualite) - newMonthTotalPaid) : 0;
-
+      currentFamilleAllocations.filter((m) => m.aPayer > 0).forEach((m, i) => {
         const rec = {
           id: "PAY-FAM-" + Date.now() + "-" + i,
-          matricule: m.matricule,
-          nom: m.nom,
-          prenom: m.prenom,
-          classe: m.idNiveau,
-          datePaiement: today,
-          devaitPayez: m.mensualite,
-          aPayez: Number(m.aPayer || 0),
-          mois: moisLong,
-          moisCode,
-          reste: monthResteAfter
+          matricule: m.matricule, nom: m.nom, prenom: m.prenom, classe: m.idNiveau,
+          datePaiement: today, devaitPayez: m.devait, aPayez: m.aPayer,
+          mois: moisLong, moisCode, reste: Math.max(0, m.devait - m.aPayer)
         };
-
         state.paiements.push(rec);
         upsertEntreeFromPaiement(rec, "Paiement famille");
         state.lastPaiement = rec;
       });
-
-      const familyMembers = toSave.map((m) => ({
-        matricule: m.matricule,
-        student: `${m.nom || ""} ${m.prenom || ""}`.trim(),
-        classe: m.idNiveau || "-",
-        month: moisLong,
-        monthlyFee: Number(m.mensualite || 0),
-        paidBefore: Number(m.dejaPaye || 0),
-        paidNow: Number(m.aPayer || 0),
-        balance: Math.max(0, Number(m.mensualite || 0) - Number(m.dejaPaye || 0) - Number(m.aPayer || 0))
-      }));
-      lastFamilyPaymentReceipt = {
-        receiptNo: "RECF-" + Date.now(),
-        date: today,
-        family: document.getElementById("fam-select").value || "Famille",
-        responsible: toSave[0]?.tuteur || "-",
-        telephone: toSave[0]?.numTuteur || "-",
-        members: familyMembers,
-        totalDue: familyMembers.reduce((sum, m) => sum + m.monthlyFee, 0),
-        totalPaidBefore: familyMembers.reduce((sum, m) => sum + m.paidBefore, 0),
-        total: familyMembers.reduce((sum, m) => sum + m.paidNow, 0),
-        totalBalance: familyMembers.reduce((sum, m) => sum + m.balance, 0),
-        operator: state.activeUser?.name || state.activeUser?.nom || "Caissier"
-      };
-      state.lastFamilyPaymentReceipts = state.lastFamilyPaymentReceipts || {};
-      state.lastFamilyPaymentReceipts[lastFamilyPaymentReceipt.family] = structuredClone(lastFamilyPaymentReceipt);
       document.getElementById("fam-apayer").value = 0;
       saveState();
-      // Impression automatique du reçu récapitulatif de la famille encaissée.
-      printThermal80mmFamille();
     }
 
     function submitEntreeCaisse(e) {
@@ -4982,11 +4726,9 @@
       document.getElementById("caisse-date-debut").value = "";
       document.getElementById("caisse-date-fin").value = "";
       renderCaisseTables();
-      renderAcomptesCaisse();
     }
 
     function renderCaisseTables() {
-      renderAcomptesCaisse();
       const tbE = document.getElementById("tbody-entrees");
       const tbS = document.getElementById("tbody-sorties");
       if (!tbE || !tbS) return;
@@ -5132,7 +4874,7 @@
       document.getElementById("kpi-solde").textContent = state.eleves.filter((e) => computeStudentResteAuJour(e).reste > 0).length;
       document.getElementById("kpi-inscriptions").textContent = state.inscriptions.length;
 
-      const totalAttendu = state.eleves.reduce((a, e) => a + computeStudentResteAuJour(e).dueAuJour, 0);
+      const totalAttendu = state.eleves.reduce((a, e) => a + (getOverdueSchoolMonthsCount() * getStudentMonthlyFee(e)), 0);
       const taux = totalAttendu > 0 ? Math.min(100, Math.round((sommeScolarite / totalAttendu) * 100)) : 0;
       document.getElementById("kpi-taux").textContent = taux;
       document.getElementById("donut-recouvrement").style.background = `conic-gradient(#16a34a 0% ${taux}%, #2563eb ${taux}% 100%)`;
@@ -5295,7 +5037,7 @@
 
       printReport({
         title: "Paiements d'Octobre à Juin et Restes Dûs",
-        subtitle: `Situation au ${now.toLocaleDateString("fr-FR")} (${getElapsedSchoolMonthsCount(now)} mois écoulés)${cls ? ` — Classe : ${cls}` : ""}`,
+        subtitle: `Paiements Oct–Juin & impayés échus (hors mois en cours) au ${now.toLocaleDateString("fr-FR")}${cls ? ` — Classe : ${cls}` : ""}`,
         headers: ["Matricule", "Élève", "Classe", ...MONTHS, "Total payé", "Reste dû"],
         rows,
         summary: [
@@ -5339,534 +5081,161 @@
       printReport({ title: "État famille", headers: ["Matricule", "Nom", "À payer"], rows: sorted.map((m) => [m.matricule, m.nom, m.aPayer]) });
     }
     function printThermal80mmPayment() {
-      const selectedStudent = state.eleves.find(e => e.id === state.selectedEleveId);
-      const matricule = selectedStudent?.matricule
-        || document.getElementById("pay-matricule")?.value?.trim()
-        || "";
-      if (!matricule) {
-        openSimpleModal("Élève non sélectionné", "Sélectionnez d'abord l'élève dans le tableau de scolarité, puis réimprimez son reçu.");
-        return;
-      }
-
-      let p = state.lastIndividualPaymentReceipts?.[matricule] || null;
-
-      // Si le reçu détaillé n'existait pas encore, le reconstruire depuis les paiements enregistrés de CET élève.
-      if (!p) {
-        const student = selectedStudent || state.eleves.find(e => e.matricule === matricule);
-        const payments = state.paiements
-          .filter(x => String(x.matricule) === String(matricule))
-          .sort((a, b) => {
-            const ta = Number(String(a.id || "").match(/^PAY-(\d+)-/)?.[1] || 0);
-            const tb = Number(String(b.id || "").match(/^PAY-(\d+)-/)?.[1] || 0);
-            return tb - ta || String(b.datePaiement || "").localeCompare(String(a.datePaiement || ""));
-          });
-        if (payments.length) {
-          const latest = payments[0];
-          const stamp = String(latest.id || "").match(/^PAY-(\d+)-/)?.[1];
-          const latestGroup = stamp
-            ? payments.filter(x => String(x.id || "").startsWith("PAY-" + stamp + "-"))
-            : [latest];
-          const total = latestGroup.reduce((sum, x) => sum + Number(x.aPayez || 0), 0);
-          const fee = Number(latest.devaitPayez || latest.devaitPayez || getStudentMonthlyFee(student) || 0);
-          p = {
-            receiptNo: "REC-" + (stamp || String(latest.id || "").replace(/\W/g, "")),
-            date: latest.datePaiement || "",
-            student: `${latest.nom || student?.nom || ""} ${latest.prenom || student?.prenom || ""}`.trim(),
-            matricule,
-            classe: latest.classe || student?.idNiveau || "-",
-            famille: student?.famille || "-",
-            responsable: student?.tuteur || "-",
-            telephone: student?.numTuteur || "-",
-            monthlyFee: fee,
-            allocations: latestGroup.map(x => ({
-              month: x.mois || x.moisCode || "Mois",
-              amount: Number(x.aPayez || 0),
-              paidBefore: Math.max(0, fee - Number(x.reste || 0) - Number(x.aPayez || 0)),
-              balance: Number(x.reste || 0)
-            })),
-            total,
-            operator: "Caissier"
-          };
-        }
-      }
-
-      if (!p) {
-        openSimpleModal("Reçu indisponible", "Aucun paiement enregistré pour l'élève sélectionné.");
-        return;
-      }
-      printDetailedThermalReceipt({ type: "REÇU DE PAIEMENT SCOLARITÉ", receiptNo: p.receiptNo, date: p.date,
-        identity: [["Élève", p.student], ["Matricule", p.matricule], ["Classe", p.classe], ["Famille", p.famille], ["Responsable", p.responsable], ["Téléphone", p.telephone], ["Mensualité", `${Number(p.monthlyFee || 0).toLocaleString("fr-FR")} FCFA`]],
-        details: (p.allocations || []).map(a => [a.month, `${Number(a.amount || 0).toLocaleString("fr-FR")} FCFA`, `Déjà payé : ${Number(a.paidBefore || 0).toLocaleString("fr-FR")} FCFA`, `Reste : ${Number(a.balance || 0).toLocaleString("fr-FR")} FCFA`]),
-        total: p.total, operator: p.operator });
+      const p = state.lastPaiement;
+      if (p) openThermal80mmWindow({ docTitle: "Reçu de Paie", lines: [["Matricule", p.matricule], ["Nom", p.nom], ["Mois", p.mois]], amountLabel: "Somme :", amountValue: `${p.aPayez} FCFA`, dateStr: p.datePaiement });
     }
-
+    function printThermal80mmInscription() {
+      const i = state.inscriptions[state.inscriptions.length - 1];
+      if (i) openThermal80mmWindow({ docTitle: "Reçu Inscription", lines: [["N°", i.numero], ["Élève", i.eleve]], amountLabel: "Frais :", amountValue: `${i.fraisInscription} FCFA`, dateStr: i.date });
+    }
     function printThermal80mmFamille() {
-      const familyKey = document.getElementById("fam-select")?.value || "";
-      const p = familyKey
-        ? (state.lastFamilyPaymentReceipts?.[familyKey] || null)
-        : (lastFamilyPaymentReceipt || null);
-      if (!p) {
-        openSimpleModal("Reçu indisponible", "Aucun reçu familial enregistré pour cette famille. Sélectionnez une famille ayant déjà effectué un paiement.");
-        return;
+      const total = currentFamilleAllocations.reduce((s, m) => s + m.aPayer, 0);
+      openThermal80mmWindow({ docTitle: "Reçu Famille", lines: [["Famille", document.getElementById("fam-select").value]], amountLabel: "Somme :", amountValue: `${total} FCFA`, dateStr: new Date().toISOString().slice(0, 10) });
+    }
+
+
+    function scrollToPaiementsParMois() {
+      const el = document.getElementById("submodule-paiements-mois");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-      printDetailedThermalReceipt({ type: "REÇU DE PAIEMENT FAMILLE", receiptNo: p.receiptNo, date: p.date,
-        identity: [["Famille", p.family], ["Responsable", p.responsible], ["Téléphone", p.telephone], ["Enfants concernés", String(p.members.length)], ["Total dû", `${p.totalDue.toLocaleString("fr-FR")} FCFA`], ["Déjà réglé avant", `${p.totalPaidBefore.toLocaleString("fr-FR")} FCFA`], ["Reste après versement", `${p.totalBalance.toLocaleString("fr-FR")} FCFA`]],
-        details: p.members.map(m => [`${m.student} (${m.matricule})`, `${m.paidNow.toLocaleString("fr-FR")} FCFA`, `Classe : ${m.classe} • ${m.month}`, `Mensualité : ${m.monthlyFee.toLocaleString("fr-FR")} FCFA • Reste : ${m.balance.toLocaleString("fr-FR")} FCFA`]),
-        total: p.total, operator: p.operator, note: "Paiement familial réparti entre les élèves détaillés ci-dessus." });
     }
 
-    function printDetailedThermalReceipt({ type, receiptNo, date, identity = [], details = [], total = 0, operator = "-", note = "" }) {
-      const school = state.schoolInfo || {};
-      const esc = (v) => escapeHtml(v == null || v === "" ? "-" : String(v));
-      const identityHtml = identity.map(([k, v]) => `<div class="rrow"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("");
-      const detailHtml = details.map((d) => `<div class="detail"><strong>${esc(d[0])}</strong><div class="detail-main">${esc(d[1])}</div><small>${esc(d[2])}</small><small>${esc(d[3])}</small></div>`).join("");
-      const dateLabel = date ? new Date(`${date}T00:00:00`).toLocaleDateString("fr-FR") : new Date().toLocaleDateString("fr-FR");
-      const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>${esc(type)}</title><style>
-        *{box-sizing:border-box}body{width:80mm;max-width:80mm;margin:0 auto;padding:4mm 3mm;color:#111827;font:10px Arial,sans-serif}
-        .center{text-align:center}.school{font-size:14px;font-weight:900;text-transform:uppercase}.refs{font-size:9px;line-height:1.4;margin-top:3px}
-        .rule{border-top:1px dashed #333;margin:7px 0}.title{border:1.5px solid #111;text-align:center;padding:6px 3px;font-size:12px;font-weight:900;margin:8px 0}
-        .meta{font-size:9px;text-align:center;line-height:1.5}.section{font-weight:900;font-size:10px;margin:7px 0 3px;text-transform:uppercase}
-        .rrow{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dotted #bbb}.rrow span{color:#374151}.rrow strong{text-align:right;max-width:58%;overflow-wrap:anywhere}
-        .detail{padding:5px 0;border-bottom:1px dashed #999}.detail-main{font-size:11px;font-weight:900;margin:2px 0}.detail small{display:block;font-size:9px;line-height:1.4}
-        .total{margin:9px 0;padding:8px 5px;border:2px solid #111;text-align:center}.total span{display:block;font-weight:700}.total strong{display:block;font-size:17px;margin-top:3px}
-        .foot{font-size:9px;text-align:center;line-height:1.5;margin-top:9px}.sign{margin-top:15px;border-top:1px solid #333;padding-top:5px;text-align:center;font-size:9px}
-        @page{size:80mm auto;margin:0} @media print{body{width:80mm}}
-      </style></head><body><header class="center"><div class="school">${esc(school.nom || "ÉTABLISSEMENT")}</div><div class="refs">${esc([school.agrement,school.adresse,school.telephone].filter(Boolean).join(" • "))}</div></header>
-      <div class="title">${esc(type)}</div><div class="meta">N° ${esc(receiptNo)}<br>Date : ${esc(dateLabel)} • Heure : ${esc(new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}))}</div>
-      <div class="rule"></div><div class="section">Informations du payeur / bénéficiaire</div>${identityHtml}
-      <div class="section">Détail du règlement</div>${detailHtml}<div class="total"><span>TOTAL REÇU</span><strong>${Number(total||0).toLocaleString("fr-FR")} FCFA</strong></div>
-      <div class="rrow"><span>Mode de paiement</span><strong>Non renseigné</strong></div><div class="rrow"><span>Encaissé par</span><strong>${esc(operator)}</strong></div>
-      <div class="foot">${esc(note)}<br>Merci de votre confiance.</div><div class="sign">Signature et cachet de la caisse</div><script>window.onload=()=>window.print();<\/script></body></html>`;
-      const win = window.open("", "_blank", "width=380,height=700");
-      if (win) { win.document.open(); win.document.write(html); win.document.close(); }
-      else openSimpleModal("Impression bloquée", "Autorisez les fenêtres pop-up de DIGI-SCHOOL pour imprimer le reçu.");
-    }
+    function renderPaiementsParMois() {
+      const moisSel = document.getElementById("pm-mois-select");
+      const clsSel = document.getElementById("pm-classe-filter");
+      const tbody = document.getElementById("tbody-paiements-mois");
+      if (!moisSel || !tbody) return;
 
-    function saveState() {
-      sortAllStateByIdAsc();
-      recalculateNotesCount();
-      const serialized = JSON.stringify(state);
-      lastSerialized = serialized;
-      localStorage.setItem(STORAGE_KEY, serialized);
-      createLocalAutoBackup("Modification enregistrée");
-      renderAll();
+      const selectedMois = moisSel.value || "Décembre";
+      const moisCode = LONG_TO_CODE[selectedMois] || "DEC";
+      const selectedCls = clsSel?.value || "";
 
-      if (navigator.onLine && sb) {
-        syncAllToSupabase()
-          .then(() => {
-            isOnlineStatus = true;
-            setPendingSync(false);
-          })
-          .catch(() => {
-            isOnlineStatus = false;
-            setPendingSync(true);
-          });
+      const eligibleStudents = state.eleves.filter((el) => !selectedCls || el.idNiveau === selectedCls);
+      const monthPayments = state.paiements
+        .filter((p) => (p.moisCode === moisCode || p.mois === selectedMois) && (!selectedCls || p.classe === selectedCls))
+        .sort(comparePaymentOrder);
+
+      const paidMatricules = new Set(monthPayments.map((p) => p.matricule));
+      const totalMois = monthPayments.reduce((s, p) => s + Number(p.aPayez || 0), 0);
+      const countPaid = eligibleStudents.filter((el) => paidMatricules.has(el.matricule)).length;
+      const countUnpaid = Math.max(0, eligibleStudents.length - countPaid);
+
+      document.getElementById("pm-stat-mois").textContent = selectedMois;
+      document.getElementById("pm-stat-count").textContent = `${countPaid} / ${eligibleStudents.length}`;
+      document.getElementById("pm-stat-total").textContent = `${totalMois.toLocaleString("fr-FR")} FCFA`;
+      document.getElementById("pm-stat-impayes").textContent = countUnpaid;
+
+      if (!monthPayments.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:14px; color:#64748b;">Aucun paiement enregistré pour <strong>${escapeHtml(selectedMois)}</strong>${selectedCls ? ` (${escapeHtml(selectedCls)})` : ""}.</td></tr>`;
       } else {
-        isOnlineStatus = false;
-        setPendingSync(true);
+        tbody.innerHTML = monthPayments.map((p) => {
+          const el = state.eleves.find((e) => e.matricule === p.matricule);
+          const monthlyFee = el ? getStudentMonthlyFee(el) : Number(p.devaitPayez || 0);
+          const totalPaidOnMonth = state.paiements
+            .filter((x) => x.matricule === p.matricule && (x.moisCode === moisCode || x.mois === selectedMois))
+            .reduce((s, x) => s + Number(x.aPayez || 0), 0);
+          const resteMois = monthlyFee > 0 ? Math.max(0, monthlyFee - totalPaidOnMonth) : 0;
+          const mStatus = getMonthUnpaidStatus(moisCode, new Date());
+          const statutBadge = resteMois === 0
+            ? `<span style="color:#15803d; font-weight:800;">🟢 Soldé</span>`
+            : (mStatus.isOverdueRollover
+                ? `<span style="color:#b91c1c; font-weight:800;">🔴 Impayé (reporté)</span>`
+                : (totalPaidOnMonth === 0
+                    ? `<span style="color:#b91c1c; font-weight:800;">🔴 Impayé (dès le 1er)</span>`
+                    : `<span style="color:#b45309; font-weight:800;">🟠 Partiel</span>`));
+
+          return `
+            <tr>
+              <td>${escapeHtml(p.datePaiement || "-")}</td>
+              <td><strong>${escapeHtml(p.matricule)}</strong></td>
+              <td>${escapeHtml((p.nom || "") + " " + (p.prenom || ""))}</td>
+              <td>${escapeHtml(p.classe || "-")}</td>
+              <td>${escapeHtml(p.mois || selectedMois)}</td>
+              <td style="font-weight:800; color:#15803d;">${Number(p.aPayez || 0).toLocaleString("fr-FR")} FCFA</td>
+              <td class="${resteMois > 0 ? "reste-positive" : "reste-zero"}">${resteMois.toLocaleString("fr-FR")} FCFA</td>
+              <td>${statutBadge}</td>
+            </tr>`;
+        }).join("");
       }
+
+      // Mise à jour des 3 grandes cases en bas
+      const { sommeEntrees, sommeSorties, soldeCaisse } = getCaisseTotals();
+      const bigE = document.getElementById("scol-big-entrees");
+      const bigS = document.getElementById("scol-big-sorties");
+      const bigSol = document.getElementById("scol-big-solde");
+      if (bigE) bigE.textContent = `${sommeEntrees.toLocaleString("fr-FR")} FCFA`;
+      if (bigS) bigS.textContent = `${sommeSorties.toLocaleString("fr-FR")} FCFA`;
+      if (bigSol) bigSol.textContent = `${soldeCaisse.toLocaleString("fr-FR")} FCFA`;
     }
 
+    function printPaiementsMoisReport() {
+      const selectedMois = document.getElementById("pm-mois-select")?.value || "Décembre";
+      const moisCode = LONG_TO_CODE[selectedMois] || "DEC";
+      const selectedCls = document.getElementById("pm-classe-filter")?.value || "";
+      const monthPayments = state.paiements
+        .filter((p) => (p.moisCode === moisCode || p.mois === selectedMois) && (!selectedCls || p.classe === selectedCls))
+        .sort(comparePaymentOrder);
+      const totalMois = monthPayments.reduce((s, p) => s + Number(p.aPayez || 0), 0);
+      const { sommeEntrees, sommeSorties, soldeCaisse } = getCaisseTotals();
 
-    // === POINTAGE DES HEURES & CALCUL DES SALAIRES ENSEIGNANTS ===
-    function switchEnseignantTab(tab) {
-      document.querySelectorAll(".sub-tab-btn[data-enstab]").forEach((b) => b.classList.toggle("active", b.dataset.enstab === tab));
-      ["liste", "pointage", "salaires"].forEach((t) => {
-        const el = document.getElementById("ens-tab-" + t);
-        if (el) el.classList.toggle("hidden", t !== tab);
-      });
-      if (tab === "pointage") renderPointages();
-      if (tab === "salaires") renderSalairesEnseignants();
-    }
-
-    function syncPointageSelects() {
-      const selForm = document.getElementById("ptg-ens");
-      const selFilter = document.getElementById("ptg-filter-ens");
-      const sorted = [...state.enseignants].sort((a, b) => compareIdAsc(a.code || a.id, b.code || b.id));
-      const opts = sorted.map((e) => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.nom)} ${escapeHtml(e.prenom)} (${escapeHtml(e.code || e.id)})</option>`).join("");
-      if (selForm) {
-        const prev = selForm.value;
-        selForm.innerHTML = `<option value="">-- Enseignant --</option>` + opts;
-        if (prev) selForm.value = prev;
-      }
-      if (selFilter) {
-        const prev = selFilter.value;
-        selFilter.innerHTML = `<option value="">Tous</option>` + opts;
-        if (prev) selFilter.value = prev;
-      }
-      const d = document.getElementById("ptg-date");
-      if (d && !d.value) d.value = new Date().toISOString().slice(0, 10);
-    }
-
-    function submitPointage(e) {
-      e.preventDefault();
-      const ensId = document.getElementById("ptg-ens").value;
-      const ens = state.enseignants.find((x) => x.id === ensId);
-      if (!ens) return;
-      const dateStr = document.getElementById("ptg-date").value || new Date().toISOString().slice(0, 10);
-      const mois = document.getElementById("ptg-mois").value || "Décembre";
-      const heures = Number(document.getElementById("ptg-heures").value || 0);
-      if (heures <= 0) return;
-
-      state.pointages.push({
-        id: "PTG-" + Date.now(),
-        enseignantId: ens.id,
-        enseignantNom: `${ens.nom} ${ens.prenom}`.trim(),
-        date: dateStr,
-        mois,
-        heures,
-        classeMatiere: document.getElementById("ptg-classe").value.trim(),
-        obs: document.getElementById("ptg-obs").value.trim()
-      });
-      document.getElementById("ptg-classe").value = "";
-      document.getElementById("ptg-obs").value = "";
-      saveState();
-    }
-
-    function deletePointage(id) {
-      if (!isSuperAdmin() && !getRolePermissions().canMutate) return;
-      requestConfirmation("Supprimer le pointage", "Voulez-vous supprimer ce pointage d'heures ?", () => {
-        state.pointages = state.pointages.filter((p) => p.id !== id);
-        saveState();
-      });
-    }
-
-    function renderPointages() {
-      syncPointageSelects();
-      const tbody = document.getElementById("tbody-pointages");
-      if (!tbody) return;
-      const mFilter = document.getElementById("ptg-filter-mois")?.value || "";
-      const eFilter = document.getElementById("ptg-filter-ens")?.value || "";
-      const list = (state.pointages || [])
-        .filter((p) => (!mFilter || p.mois === mFilter) && (!eFilter || p.enseignantId === eFilter))
-        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-      const totalH = list.reduce((s, p) => s + Number(p.heures || 0), 0);
-      const badge = document.getElementById("ptg-summary-badge");
-      if (badge) badge.textContent = `Total : ${totalH} h (${list.length} séance(s))`;
-
-      tbody.innerHTML = list.length
-        ? list.map((p) => `
-          <tr>
-            <td>${escapeHtml(p.date)}</td>
-            <td>${escapeHtml(p.mois)}</td>
-            <td><strong>${escapeHtml(p.enseignantNom)}</strong></td>
-            <td>${escapeHtml(p.classeMatiere || "-")}</td>
-            <td><strong>${p.heures} h</strong></td>
-            <td>${escapeHtml(p.obs || "-")}</td>
-            <td><button type="button" class="btn-mini-del mutate-control" onclick="deletePointage('${p.id}')">Suppr. ✕</button></td>
-          </tr>
-        `).join("")
-        : `<tr><td colspan="7" style="text-align:center; padding:12px; color:#64748b;">Aucun pointage enregistré.</td></tr>`;
-    }
-
-    function getSalaryRecord(ensId, mois) {
-      return (state.salairesPaiements || []).find((s) => s.enseignantId === ensId && s.mois === mois) || null;
-    }
-
-
-    // === MODULE ACOMPTE SUR SALAIRE (CAISSE -> SORTIE CAISSE -> DEDUCTION SALAIRE) ===
-    function syncAcompteSelects() {
-      const sel = document.getElementById("acompte-ens");
-      if (sel) {
-        const prev = sel.value;
-        const sorted = [...state.enseignants].sort((a, b) => compareIdAsc(a.code || a.id, b.code || b.id));
-        sel.innerHTML = `<option value="">-- Enseignant --</option>` +
-          sorted.map((e) => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.nom)} ${escapeHtml(e.prenom)} (${escapeHtml(e.code || e.id)})</option>`).join("");
-        if (prev) sel.value = prev;
-      }
-      const opInput = document.getElementById("acompte-op");
-      if (opInput && !opInput.value) {
-        opInput.value = state.activeUser?.username || "Caisse";
-      }
-      const dateInput = document.getElementById("acompte-date");
-      if (dateInput && !dateInput.value) {
-        dateInput.value = new Date().toISOString().slice(0, 10);
-      }
-    }
-
-    function getPendingAcomptesForTeacherMonth(ensId, mois) {
-      return (state.acomptes || []).filter(
-        (a) => a.enseignantId === ensId && a.mois === mois && a.statut !== "Déduit"
-      );
-    }
-
-    function getAcompteDeductionForTeacherMonth(ensId, mois, existingSalaryRec = null) {
-      if (existingSalaryRec && existingSalaryRec.statut === "Payé" && existingSalaryRec.acompteDeduit !== undefined) {
-        return Number(existingSalaryRec.acompteDeduit || 0);
-      }
-      return getPendingAcomptesForTeacherMonth(ensId, mois).reduce((s, a) => s + Number(a.montant || 0), 0);
-    }
-
-    function submitAcompteCaisse(e) {
-      e.preventDefault();
-      if (!getRolePermissions().canMutate) return;
-      const ensId = document.getElementById("acompte-ens")?.value || "";
-      const ens = state.enseignants.find((x) => x.id === ensId);
-      if (!ens) {
-        openSimpleModal("Enseignant requis", "Veuillez sélectionner un enseignant pour enregistrer l'acompte.");
-        return;
-      }
-      const operateur = (document.getElementById("acompte-op")?.value || "").trim() || (state.activeUser?.username || "Caisse");
-      const montant = Number(document.getElementById("acompte-montant")?.value || 0);
-      const mois = document.getElementById("acompte-mois")?.value || "Décembre";
-      const dateAcompte = document.getElementById("acompte-date")?.value || new Date().toISOString().slice(0, 10);
-      const motif = (document.getElementById("acompte-motif")?.value || "").trim() || "Acompte sur salaire";
-      if (montant <= 0) return;
-
-      const ensNom = `${ens.nom} ${ens.prenom}`.trim();
-      const nextSortieId = state.sorties.reduce((max, x) => Math.max(max, Number(x.idSortie || 0)), 0) + 1;
-      const sortieReason = `Acompte sur salaire (${mois}) — ${ensNom}${motif && motif !== "Acompte sur salaire" ? " (" + motif + ")" : ""}`;
-
-      state.sorties.push({
-        idSortie: nextSortieId,
-        operateur,
-        montant,
-        raison: sortieReason,
-        percuPar: ensNom,
-        mois,
-        dateSortie: dateAcompte
-      });
-
-      const acompteId = "ACP-" + Date.now();
-      state.acomptes = state.acomptes || [];
-      state.acomptes.unshift({
-        id: acompteId,
-        enseignantId: ens.id,
-        enseignantNom: ensNom,
-        operateur,
-        montant,
-        mois,
-        moisCode: LONG_TO_CODE[mois] || "DEC",
-        dateAcompte,
-        motif,
-        idSortie: nextSortieId,
-        statut: "En attente"
-      });
-
-      document.getElementById("acompte-montant").value = 0;
-      document.getElementById("acompte-motif").value = "";
-      saveState();
-      openSimpleModal(
-        "Acompte enregistré",
-        `Acompte de <strong>${montant} FCFA</strong> enregistré pour <strong>${escapeHtml(ensNom)}</strong> (${escapeHtml(mois)}).<br/>Une sortie de caisse <strong>#${nextSortieId}</strong> a été ajoutée au registre et sera déduite du salaire.`
-      );
-    }
-
-    function confirmDeleteAcompteCaisse(acompteId) {
-      if (!isSuperAdmin()) return;
-      const acp = (state.acomptes || []).find((a) => a.id === acompteId);
-      if (!acp) return;
-      requestConfirmation(
-        "Confirmation — Supprimer l'acompte",
-        `Supprimer l'acompte de ${acp.montant} FCFA pour « ${acp.enseignantNom} » (${acp.mois}) ainsi que la sortie de caisse associée #${acp.idSortie || ""} ?`,
-        async () => {
-          state.acomptes = (state.acomptes || []).filter((a) => a.id !== acompteId);
-          if (acp.idSortie) {
-            state.sorties = state.sorties.filter((s) => Number(s.idSortie) !== Number(acp.idSortie));
-            if (sb) await sb.from("caisse_sorties").delete().eq("id", "SRT-" + acp.idSortie);
-          }
-          saveState();
-        }
-      );
-    }
-
-    function renderAcomptesCaisse() {
-      syncAcompteSelects();
-      const tbody = document.getElementById("tbody-acomptes");
-      if (!tbody) return;
-      const list = state.acomptes || [];
-      const canSuper = isSuperAdmin();
-
-      tbody.innerHTML = list.length
-        ? list.map((a) => {
-            const isDeducted = a.statut === "Déduit";
-            return `
-              <tr>
-                <td>${escapeHtml(a.id)}</td>
-                <td><strong>${escapeHtml(a.enseignantNom)}</strong></td>
-                <td><strong>-${a.montant} FCFA</strong></td>
-                <td>${escapeHtml(a.mois)}</td>
-                <td>${escapeHtml(a.dateAcompte || "-")}</td>
-                <td>#${escapeHtml(a.idSortie || "-")}</td>
-                <td><span class="${isDeducted ? "sal-badge-deducted" : "sal-badge-pending"}">${escapeHtml(a.statut || "En attente")}</span></td>
-                <td>
-                  ${canSuper ? `<button type="button" class="btn-mini-del" onclick="confirmDeleteAcompteCaisse('${escapeHtml(a.id)}')">Supprimer 🗑️</button>` : "-"}
-                </td>
-              </tr>`;
-          }).join("")
-        : `<tr><td colspan="8" style="text-align:center; padding:12px; color:#64748b;">Aucun acompte sur salaire enregistré.</td></tr>`;
-    }
-
-    function openPaySalaryModal(ensId) {
-      const mois = document.getElementById("sal-filter-mois")?.value || "Décembre";
-      const ens = state.enseignants.find((x) => x.id === ensId);
-      if (!ens) return;
-      const heures = (state.pointages || [])
-        .filter((p) => p.enseignantId === ens.id && p.mois === mois)
-        .reduce((s, p) => s + Number(p.heures || 0), 0);
-      const taux = Number(ens.tauxHoraire || 0);
-      const brut = heures * taux;
-      const existing = getSalaryRecord(ens.id, mois);
-      const acompteVal = getAcompteDeductionForTeacherMonth(ens.id, mois, existing);
-      const initPrime = Number(existing?.prime || 0);
-      const initRetenue = Number(existing?.retenue || 0);
-
-      openModal(`Calcul & Paie — ${ens.nom} ${ens.prenom} (${mois})`, `
-        <div class="form-row"><label>HEURES POINTEES</label><input type="text" value="${heures} h" readonly /></div>
-        <div class="form-row"><label>TAUX HORAIRE</label><input id="sal-m-taux" type="number" min="0" value="${taux}" oninput="updateSalaryModalPreview(${heures}, ${acompteVal})" /></div>
-        <div class="form-row"><label>SALAIRE BRUT</label><input id="sal-m-brut" type="number" value="${brut}" readonly /></div>
-        <div class="form-row"><label>PRIME (+)</label><input id="sal-m-prime" type="number" min="0" value="${initPrime}" oninput="updateSalaryModalPreview(${heures}, ${acompteVal})" /></div>
-        <div class="form-row"><label>RETENUE (-)</label><input id="sal-m-retenue" type="number" min="0" value="${initRetenue}" oninput="updateSalaryModalPreview(${heures}, ${acompteVal})" /></div>
-        <div class="form-row"><label>ACOMPTES A DEDUIRE (-)</label><input id="sal-m-acompte" type="number" value="${acompteVal}" readonly /></div>
-        <div class="form-row"><label>NET A PAYER</label><input id="sal-m-net" type="number" value="${Math.max(0, brut + initPrime - initRetenue - acompteVal)}" readonly /></div>
-        <div class="form-row"><label>ENREGISTRER EN CAISSE</label><select id="sal-m-caisse"><option value="1">Oui (Sortie de caisse auto)</option><option value="0">Non (Calcul uniquement)</option></select></div>
-      `, [
-        { label: "Annuler", onClick: closeModal },
-        {
-          label: "Valider la paie ✓", primary: true,
-          onClick: () => {
-            const newTaux = Number(document.getElementById("sal-m-taux").value || 0);
-            const prime = Number(document.getElementById("sal-m-prime").value || 0);
-            const retenue = Number(document.getElementById("sal-m-retenue").value || 0);
-            const newBrut = heures * newTaux;
-            const net = Math.max(0, newBrut + prime - retenue - acompteVal);
-            const toCaisse = document.getElementById("sal-m-caisse").value === "1";
-
-            ens.tauxHoraire = newTaux;
-
-            const rec = {
-              id: existing?.id || ("SAL-" + Date.now()),
-              enseignantId: ens.id,
-              enseignantNom: `${ens.nom} ${ens.prenom}`.trim(),
-              mois,
-              heures,
-              tauxHoraire: newTaux,
-              brut: newBrut,
-              prime,
-              retenue,
-              acompteDeduit: acompteVal,
-              net,
-              datePaiement: new Date().toISOString().slice(0, 10),
-              statut: "Payé"
-            };
-
-            state.salairesPaiements = (state.salairesPaiements || []).filter((s) => !(s.enseignantId === ens.id && s.mois === mois));
-            state.salairesPaiements.push(rec);
-
-            state.acomptes = (state.acomptes || []).map((a) =>
-              (a.enseignantId === ens.id && a.mois === mois && a.statut !== "Déduit")
-                ? { ...a, statut: "Déduit", dateDeduction: rec.datePaiement }
-                : a
-            );
-
-            if (toCaisse && net > 0) {
-              const nextSortieId = state.sorties.reduce((max, x) => Math.max(max, Number(x.idSortie || 0)), 0) + 1;
-              state.sorties.push({
-                idSortie: nextSortieId,
-                operateur: state.activeUser?.username || "Caisse",
-                montant: net,
-                raison: `Salaire enseignant (${mois}) — ${rec.enseignantNom} (${heures}h, acomptes déduits: ${acompteVal})`,
-                percuPar: rec.enseignantNom,
-                mois,
-                dateSortie: rec.datePaiement
-              });
-            }
-
-            closeModal();
-            saveState();
-            openSimpleModal("Paie enregistrée", `Le salaire net de ${rec.enseignantNom} (${net} FCFA, acompte déduit : ${acompteVal} FCFA) pour ${mois} a été enregistré${toCaisse ? " et déduit de la caisse." : "."}`);
-          }
-        }
-      ]);
-    }
-
-    function updateSalaryModalPreview(heures, acompteVal = 0) {
-      const taux = Number(document.getElementById("sal-m-taux")?.value || 0);
-      const prime = Number(document.getElementById("sal-m-prime")?.value || 0);
-      const retenue = Number(document.getElementById("sal-m-retenue")?.value || 0);
-      const brut = heures * taux;
-      const net = Math.max(0, brut + prime - retenue - Number(acompteVal || 0));
-      const bEl = document.getElementById("sal-m-brut");
-      const nEl = document.getElementById("sal-m-net");
-      if (bEl) bEl.value = brut;
-      if (nEl) nEl.value = net;
-    }
-
-    function renderSalairesEnseignants() {
-      const tbody = document.getElementById("tbody-salaires-ens");
-      if (!tbody) return;
-      const mois = document.getElementById("sal-filter-mois")?.value || "Décembre";
-      const sorted = [...state.enseignants].sort((a, b) => compareIdAsc(a.code || a.id, b.code || b.id));
-      let totalNet = 0;
-
-      tbody.innerHTML = sorted.length
-        ? sorted.map((e) => {
-            const heures = (state.pointages || [])
-              .filter((p) => p.enseignantId === e.id && p.mois === mois)
-              .reduce((s, p) => s + Number(p.heures || 0), 0);
-            const taux = Number(e.tauxHoraire || 0);
-            const rec = getSalaryRecord(e.id, mois);
-            const prime = Number(rec?.prime || 0);
-            const retenue = Number(rec?.retenue || 0);
-            const acompteVal = getAcompteDeductionForTeacherMonth(e.id, mois, rec);
-            const brut = heures * taux;
-            const net = Math.max(0, brut + prime - retenue - acompteVal);
-            totalNet += net;
-            const isPaid = rec?.statut === "Payé";
-
-            return `
-              <tr>
-                <td>${escapeHtml(e.code || e.id)}</td>
-                <td><strong>${escapeHtml(e.nom)} ${escapeHtml(e.prenom)}</strong></td>
-                <td>${heures} h</td>
-                <td>${taux} FCFA</td>
-                <td>${brut} FCFA</td>
-                <td>+${prime} FCFA</td>
-                <td>-${retenue} FCFA</td>
-                <td>-${acompteVal} FCFA</td>
-                <td><strong>${net} FCFA</strong></td>
-                <td><span class="${isPaid ? "sal-badge-paid" : "sal-badge-pending"}">${isPaid ? "Payé" : "En attente"}</span></td>
-                <td><button type="button" class="btn-blue mutate-control" onclick="openPaySalaryModal('${e.id}')">${isPaid ? "Modifier" : "Payer / Calculer"}</button></td>
-              </tr>`;
-          }).join("")
-        : `<tr><td colspan="11" style="text-align:center; padding:12px; color:#64748b;">Aucun enseignant enregistré.</td></tr>`;
-
-      const badge = document.getElementById("sal-total-badge");
-      if (badge) badge.textContent = `Total net à payer (${mois}) : ${totalNet} FCFA`;
-    }
-
-    function printPointagesReport() {
-      const mFilter = document.getElementById("ptg-filter-mois")?.value || "";
-      const list = (state.pointages || []).filter((p) => !mFilter || p.mois === mFilter);
-      const totalH = list.reduce((s, p) => s + Number(p.heures || 0), 0);
       printReport({
-        title: `Relevé de Pointage des Heures${mFilter ? " — " + mFilter : ""}`,
-        headers: ["Date", "Mois", "Enseignant", "Classe / Matière", "Heures", "Observation"],
-        rows: list.map((p) => [p.date, p.mois, p.enseignantNom, p.classeMatiere || "-", `${p.heures} h`, p.obs || "-"]),
-        summary: [{ label: "Total heures", value: `${totalH} h` }]
+        title: `État des Paiements — Mois de ${selectedMois}`,
+        subtitle: selectedCls ? `Classe : ${selectedCls}` : "Toutes les classes",
+        headers: ["Date", "Matricule", "Élève", "Classe", "Mois", "Montant payé"],
+        rows: monthPayments.map((p) => [
+          p.datePaiement || "-",
+          p.matricule,
+          `${p.nom || ""} ${p.prenom || ""}`.trim(),
+          p.classe || "-",
+          p.mois || selectedMois,
+          `${Number(p.aPayez || 0).toLocaleString("fr-FR")} FCFA`
+        ]),
+        summary: [
+          { label: `Total ${selectedMois}`, value: `${totalMois.toLocaleString("fr-FR")} FCFA` },
+          { label: "Total Entrées (Global)", value: `${sommeEntrees.toLocaleString("fr-FR")} FCFA` },
+          { label: "Total Sorties (Global)", value: `${sommeSorties.toLocaleString("fr-FR")} FCFA` },
+          { label: "Solde Caisse", value: `${soldeCaisse.toLocaleString("fr-FR")} FCFA` }
+        ]
       });
     }
 
-    function printSalairesReport() {
-      const mois = document.getElementById("sal-filter-mois")?.value || "Décembre";
-      const sorted = [...state.enseignants].sort((a, b) => compareIdAsc(a.code || a.id, b.code || b.id));
-      let totalNet = 0;
-      const rows = sorted.map((e) => {
-        const heures = (state.pointages || []).filter((p) => p.enseignantId === e.id && p.mois === mois).reduce((s, p) => s + Number(p.heures || 0), 0);
-        const taux = Number(e.tauxHoraire || 0);
-        const rec = getSalaryRecord(e.id, mois);
-        const prime = Number(rec?.prime || 0);
-        const retenue = Number(rec?.retenue || 0);
-        const brut = heures * taux;
-        const net = Math.max(0, brut + prime - retenue);
-        totalNet += net;
-        return [e.code || e.id, `${e.nom} ${e.prenom}`.trim(), `${heures} h`, `${taux} FCFA`, `${brut} FCFA`, `+${prime}`, `-${retenue}`, `${net} FCFA`, rec?.statut || "En attente"];
-      });
+    function printNonPayesMoisReport() {
+      const selectedMois = document.getElementById("pm-mois-select")?.value || "Décembre";
+      const moisCode = LONG_TO_CODE[selectedMois] || "DEC";
+      const selectedCls = document.getElementById("pm-classe-filter")?.value || "";
+
+      const rows = state.eleves
+        .filter((el) => !selectedCls || el.idNiveau === selectedCls)
+        .map((el) => {
+          const monthlyFee = getStudentMonthlyFee(el);
+          const paidOnMonth = state.paiements
+            .filter((p) => p.matricule === el.matricule && (p.moisCode === moisCode || p.mois === selectedMois))
+            .reduce((s, p) => s + Number(p.aPayez || 0), 0);
+          const due = Math.max(0, monthlyFee - paidOnMonth);
+          return { el, monthlyFee, paidOnMonth, due };
+        })
+        .filter((x) => x.due > 0)
+        .sort((a, b) => compareIdAsc(a.el.idNiveau || "ZZZ", b.el.idNiveau || "ZZZ"));
+
+      const totalDue = rows.reduce((s, x) => s + x.due, 0);
+
       printReport({
-        title: `État des Salaires des Enseignants — ${mois}`,
-        headers: ["ID", "Enseignant", "Heures", "Taux/h", "Brut", "Prime", "Retenue", "Net à payer", "Statut"],
-        rows,
-        summary: [{ label: "Total net à payer", value: `${totalNet} FCFA` }]
+        title: `Élèves Non Payés / Reliquats — Mois de ${selectedMois}`,
+        subtitle: selectedCls ? `Classe : ${selectedCls}` : "Toutes les classes",
+        headers: ["Classe", "Matricule", "Nom & Prénom", "Mensualité", "Déjà payé", "Reste dû"],
+        rows: rows.map(({ el, monthlyFee, paidOnMonth, due }) => [
+          el.idNiveau || "-",
+          el.matricule,
+          `${el.nom} ${el.prenom}`.trim(),
+          `${monthlyFee.toLocaleString("fr-FR")} FCFA`,
+          `${paidOnMonth.toLocaleString("fr-FR")} FCFA`,
+          `${due.toLocaleString("fr-FR")} FCFA`
+        ]),
+        summary: [
+          { label: "Élèves concernés", value: rows.length },
+          { label: `Total reste dû (${selectedMois})`, value: `${totalDue.toLocaleString("fr-FR")} FCFA` }
+        ]
       });
     }
 
@@ -5877,8 +5246,6 @@
       renderDashboard();
       renderEleves();
       renderEnseignants();
-      renderPointages();
-      renderSalairesEnseignants();
       renderMatieres();
       renderBulletinTable();
       renderInscriptions();
@@ -5889,16 +5256,171 @@
       renderArchives();
       renderFinAnnee();
       updatePaymentAllocationPreview();
-      renderStatistiques();
-      renderLocalAutoBackups();
-      updateConnectionUI();
       applyRoleRestrictions();
     }
 
+
+    // === AJOUTS UX ZERO FRICTION (JOURNAL, CONFIRMATION, RECU 80MM DETAILLE) ===
+    if (!Array.isArray(state.activityLog)) state.activityLog = [];
+    let pendingPaymentPayload = null;
+
+    function logActivity(message, level = "info") {
+      const timeStr = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      const icon = level === "error" ? "🔴" : (level === "warn" ? "🟠" : "🟢");
+      if (!Array.isArray(state.activityLog)) state.activityLog = [];
+      state.activityLog.unshift({ time: timeStr, level, icon, message });
+      state.activityLog = state.activityLog.slice(0, 30);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderActivityJournal();
+    }
+
+    function renderActivityJournal() {
+      const ul = document.getElementById("zf-journal-list");
+      if (!ul) return;
+      const list = Array.isArray(state.activityLog) ? state.activityLog : [];
+      if (!list.length) {
+        ul.innerHTML = `<li style="color:#64748b;">🟢 Aucune action récente enregistrée.</li>`;
+        return;
+      }
+      ul.innerHTML = list.slice(0, 12).map((item) => `
+        <li><span>${escapeHtml(item.icon || "🟢")}</span><strong>${escapeHtml(item.time)}</strong><span>— ${escapeHtml(item.message)}</span></li>
+      `).join("");
+    }
+
+    function openDerniereActionModal() {
+      const list = Array.isArray(state.activityLog) ? state.activityLog : [];
+      const itemsHtml = list.length
+        ? `<ul style="margin-left:16px; font-size:12.5px; line-height:1.6;">${list.slice(0, 10).map((i) => `<li>${escapeHtml(i.icon)} <strong>${escapeHtml(i.time)}</strong> — ${escapeHtml(i.message)}</li>`).join("")}</ul>`
+        : "<p>Aucune action enregistrée pour le moment.</p>";
+      openSimpleModal("🕒 Que s'est-il passé ? (Dernières actions)", itemsHtml);
+    }
+
+    function executeValidatedPayment(payload) {
+      const { matricule, apayer, monthlyFee, startMonth, dateStr, nom, prenom, classe, allocations } = payload;
+      let lastRec = null;
+      allocations.forEach((alloc, idx) => {
+        const rec = {
+          id: "PAY-" + Date.now() + "-" + idx,
+          matricule,
+          nom,
+          prenom,
+          classe,
+          datePaiement: dateStr,
+          devaitPayez: monthlyFee,
+          aPayez: alloc.amount,
+          mois: alloc.mois,
+          moisCode: alloc.moisCode,
+          reste: monthlyFee > 0 ? Math.max(0, monthlyFee - alloc.amount) : 0
+        };
+        state.paiements.push(rec);
+        upsertEntreeFromPaiement(rec, "Scolarité mensuelle");
+        lastRec = rec;
+      });
+      state.lastPaiement = lastRec;
+      document.getElementById("pay-apayer").value = 0;
+      updatePaymentAllocationPreview();
+      logActivity(`Encaissement ${apayer} FCFA pour ${nom} ${prenom} (${matricule}) — ${allocations.map(a => a.moisCode).join(", ")}`, "info");
+      saveState();
+    }
+
+    const _origSubmitPaiement = submitPaiement;
+    submitPaiement = function(e) {
+      e.preventDefault();
+      if (!getRolePermissions().canPay) return;
+      const matricule = document.getElementById("pay-matricule").value.trim();
+      const apayer = Number(document.getElementById("pay-apayer").value || 0);
+      const monthlyFee = Number(document.getElementById("pay-devait").value || 0);
+      const startMonth = document.getElementById("pay-mois").value;
+      const dateStr = document.getElementById("pay-date").value || new Date().toISOString().slice(0, 10);
+      const nom = document.getElementById("pay-nom").value;
+      const prenom = document.getElementById("pay-prenom").value;
+      const classe = document.getElementById("pay-classe").value;
+
+      if (!matricule || apayer <= 0) {
+        logActivity("Erreur : élève non sélectionné ou montant vide, rien n'a été enregistré.", "error");
+        return;
+      }
+      const { allocations } = computeCappedMonthlyAllocations(matricule, startMonth, monthlyFee, apayer);
+      if (!allocations.length) {
+        logActivity("Erreur : impossible de répartir le montant (vérifiez le mois ou le plafond).", "warn");
+        return;
+      }
+
+      const elObj = state.eleves.find((x) => x.matricule === matricule);
+      const infoBefore = elObj ? computeStudentResteAuJour(elObj) : null;
+      const resteApres = infoBefore ? Math.max(0, infoBefore.reste - apayer) : 0;
+
+      pendingPaymentPayload = { matricule, apayer, monthlyFee, startMonth, dateStr, nom, prenom, classe, allocations };
+      openModal(
+        "Confirmation avant encaissement",
+        `
+          <div class="zf-confirm-box">
+            <div><strong>Voulez-vous vraiment encaisser ?</strong></div>
+            <div>• <strong>Élève :</strong> ${escapeHtml(nom)} ${escapeHtml(prenom)} (${escapeHtml(classe || "-")})</div>
+            <div>• <strong>Montant reçu :</strong> ${apayer.toLocaleString("fr-FR")} FCFA (${escapeHtml(startMonth)})</div>
+            <div>• <strong>Reste estimé après ce versement :</strong> ${resteApres.toLocaleString("fr-FR")} FCFA</div>
+          </div>
+        `,
+        [
+          { label: "NON, CORRIGER", onClick: () => { pendingPaymentPayload = null; closeModal(); } },
+          {
+            label: "OUI, ENCAISSER ✓", primary: true,
+            onClick: () => {
+              const payload = pendingPaymentPayload;
+              pendingPaymentPayload = null;
+              closeModal();
+              if (payload) executeValidatedPayment(payload);
+            }
+          }
+        ]
+      );
+    };
+
+    const _origPrintThermal80mmPayment = printThermal80mmPayment;
+    printThermal80mmPayment = function() {
+      const p = state.lastPaiement;
+      if (!p) return _origPrintThermal80mmPayment();
+      const elObj = state.eleves.find((e) => e.matricule === p.matricule);
+      const info = elObj ? computeStudentResteAuJour(elObj) : null;
+      const moisResume = MONTHS.map((m) => {
+        const sum = state.paiements
+          .filter((x) => x.matricule === p.matricule && x.moisCode === m)
+          .reduce((s, x) => s + Number(x.aPayez || 0), 0);
+        return sum > 0 ? `${m}:${sum}` : null;
+      }).filter(Boolean).join(" | ") || p.mois;
+
+      const receiptNo = "RCU-" + String(p.id || Date.now()).slice(-6);
+      const timeNow = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+      openThermal80mmWindow({
+        docTitle: "Reçu de Paie 80mm",
+        lines: [
+          ["N° Reçu", receiptNo],
+          ["Matricule", p.matricule],
+          ["Élève", `${p.nom || ""} ${p.prenom || ""}`.trim()],
+          ["Classe", p.classe || "-"],
+          ["Détail mois", moisResume],
+          ["Total payé", `${info ? info.totalPaye : p.aPayez} FCFA`],
+          ["Caissier", state.activeUser?.username || "Caisse"]
+        ],
+        amountLabel: "Montant encaissé :",
+        amountValue: `${Number(p.aPayez || 0).toLocaleString("fr-FR")} FCFA`,
+        resteValue: info ? `${info.reste.toLocaleString("fr-FR")} FCFA` : null,
+        dateStr: `${p.datePaiement || ""} à ${timeNow}`,
+        footerNote: "Conservez ce reçu en cas de contrôle"
+      });
+    };
+
+    const _origRenderAll = renderAll;
+    renderAll = function() {
+      _origRenderAll();
+      renderActivityJournal();
+      renderStatistiques();
+    };
+    renderActivityJournal();
+
     renderAll();
     loadFromSupabaseTables();
-    startRealtimeSubscription();
-    updateConnectionUI();
   </script>
 </body>
 </html>
